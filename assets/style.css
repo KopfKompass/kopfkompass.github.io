@@ -1,0 +1,73 @@
+/* KopfKompass – schlicht, ruhig, gut lesbar. Schriften lokal (OFL), keine externen Anfragen. */
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#1D1B2F; --muted:#5d5a6e; --bg:#FBF8F3; --card:#fff; --line:#ebe5da;
+  --head:"Bricolage Grotesque",system-ui,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+a{color:inherit}
+.bar{display:flex;height:6px}
+.bar i{flex:1}
+.wrap{max-width:680px;margin:0 auto;padding:18px 20px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.2rem/1 var(--head);letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-size:.95rem;min-height:40px}
+.pill svg{width:18px;height:18px}
+h1{font:800 clamp(1.9rem,6vw,2.5rem)/1.1 var(--head);letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 22px;font-size:1.08rem}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid.two{grid-template-columns:1fr 1fr}}
+.tile{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);text-decoration:none;transition:transform .12s,box-shadow .12s,border-color .12s;min-height:84px}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px -14px rgba(29,27,47,.35);border-color:var(--c)}
+.ico{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.ico svg{width:28px;height:28px}
+.tile b{display:block;font:700 1.15rem/1.2 var(--head)}
+.tile .txt{display:block;min-width:0}
+.tile small{display:block;color:var(--muted);font-size:.95rem;line-height:1.35;margin-top:3px}
+.tile .go{margin-inline-start:auto;color:var(--c);flex:none;width:22px;height:22px}
+.go svg{width:22px;height:22px;display:block}
+.tile.soon{opacity:.6}
+.badge{display:inline-block;font-style:normal;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#f1ece3;color:var(--muted);margin-top:6px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lang{display:flex;align-items:center;justify-content:center;padding:16px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;text-decoration:none;font:700 1.1rem/1.2 var(--head);min-height:60px;text-align:center}
+.lang:hover,.lang:focus-visible,.lang.hint{border-color:var(--ink)}
+.lang.hint{box-shadow:0 0 0 3px #F2B20055}
+.hero{border-radius:22px;padding:22px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 22%,#fff);margin-bottom:18px}
+.hero .ico{background:#fff;width:58px;height:58px;margin-bottom:12px}
+.hero h1{color:var(--c)}
+.hero p{margin:0;color:var(--ink)}
+.preview{display:block;margin:0 auto 18px;max-width:340px;border-radius:10px;overflow:hidden;box-shadow:0 14px 40px -18px rgba(29,27,47,.45);border:1px solid var(--line);background:#fff}
+.preview img{display:block;width:100%;height:auto}
+.empty{padding:28px 18px;text-align:center;color:var(--muted);background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r);margin-bottom:18px}
+.actions{display:grid;gap:10px;margin-bottom:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 18px;border-radius:14px;font:700 1.05rem/1 var(--body);text-decoration:none;border:2px solid var(--c,var(--ink));cursor:pointer;background:transparent;color:var(--c,var(--ink));width:100%}
+.btn.primary{background:var(--c,var(--ink));color:#fff}
+.btn svg{width:22px;height:22px}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+h2{font:700 1.15rem/1.2 var(--head);margin:28px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-size:.95rem;min-height:40px;display:inline-flex;align-items:center}
+.chip.on{border-color:var(--ink);font-weight:700}
+.chip.off{opacity:.45}
+.note{margin-top:30px;font-size:.92rem;color:var(--muted)}
+footer{margin-top:36px;padding-top:18px;border-top:1.5px solid var(--line);font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+footer nav{display:flex;gap:14px}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.legal h2{margin-top:24px}
+.legal p,.legal li{color:var(--ink)}
+[dir=rtl] .go{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

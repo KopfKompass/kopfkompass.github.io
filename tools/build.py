@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Baut die statische Website von KopfKompass aus data/site.json.
+
+PDFs liegen unter  pdf/<slug>/<sprache>.pdf   (z. B. pdf/schlaf/de.pdf)
+Aufruf:            python3 tools/build.py
+Erzeugt:           index.html, <sprache>/index.html, <sprache>/<slug>/index.html,
+                   Vorschaubilder pdf/<slug>/<sprache>.jpg und QR-Codes qr/<sprache>/<slug>.svg/.png
+"""
+import html, json, os, shutil, subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+D = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
+BASE = D["base_url"].rstrip("/")
+LANGS = D["languages"]
+L = {l["code"]: l for l in LANGS}
+UI = D["ui"]
+SHEETS = D["sheets"]
+PALETTE = ["#F2B200", "#F07F2D", "#CC4A2E", "#BE3A72", "#6A4BA6", "#262F6E"]
+e = html.escape
+
+ICONS = {
+    "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5v3M15.5 5h3"/>',
+    "line": '<path d="M3 17l4-6 4 3 4-8 6 9"/><circle cx="7" cy="11" r="1.4"/><circle cx="15" cy="6" r="1.4"/>',
+    "spiral": '<path d="M12.5 12.5a1 1 0 1 1-1-1 2.5 2.5 0 0 1 2.5 2.5 4 4 0 0 1-4 4 5.5 5.5 0 0 1-5.5-5.5A7 7 0 0 1 11.5 5.5a8.5 8.5 0 0 1 8.5 8.5"/>',
+    "anchor": '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8.5 10.5h7M4.5 13.5a7.5 7.5 0 0 0 15 0"/><path d="M3 15l1.5-1.5L6 15M18 15l1.5-1.5L21 15"/>',
+    "bell": '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3 8.5a9 9 0 0 1 2.5-4.5M21 8.5A9 9 0 0 0 18.5 4"/>',
+    "breath": '<circle cx="12" cy="12" r="2.5"/><path d="M12 4a8 8 0 1 1-8 8"/><path d="M4 8.5V12h3.5"/>',
+}
+UI_ICONS = {
+    "view": '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+    "download": '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+    "share": '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "arrow": '<path d="M9 5l7 7-7 7"/>',
+    "back": '<path d="M15 5l-7 7 7 7"/>',
+}
+
+
+def svg(path, sw=1.8):
+    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg>')
+
+
+COMPASS = ('<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" '
+           'stroke="#1D1B2F" stroke-width="2.2"/><path d="M16 5l4 11h-8z" fill="#CC4A2E"/>'
+           '<path d="M16 27l-4-11h8z" fill="#262F6E"/><circle cx="16" cy="16" r="2" fill="#F2B200"/></svg>')
+
+
+def has_pdf(slug, lang):
+    return (ROOT / "pdf" / slug / f"{lang}.pdf").exists()
+
+
+def page(lang, title, body, depth, desc=""):
+    """depth = Anzahl Ordnerebenen unter der Wurzel (für relative Pfade)."""
+    up = "../" * depth
+    l = L.get(lang, L["de"])
+    ui = UI.get(lang, UI["de"])
+    bar = "".join(f'<i style="background:{c}"></i>' for c in PALETTE)
+    lang_link = (f'<a class="pill" href="{up}">{svg(UI_ICONS["globe"])}{e(l["name"])}</a>'
+                 if depth else "")
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{l['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc or ui['intro'])}">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}assets/style.css">
+</head>
+<body>
+<div class="bar">{bar}</div>
+<div class="wrap">
+<header class="top"><a class="brand" href="{up}{lang + '/' if depth else ''}">{COMPASS}{e(D['brand'])}</a>{lang_link}</header>
+<main>
+{body}
+</main>
+<footer><span>{e(ui['free'])}</span><nav><a href="{up}impressum/">{e(ui['imprint'])}</a><a href="{up}datenschutz/">{e(ui['privacy'])}</a></nav></footer>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="{up}assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def write(rel, content):
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+
+
+def tile(s, lang, href, ui):
+    soon = not has_pdf(s["slug"], lang)
+    badge = f'<em class="badge">{e(ui["soon"])}</em>' if soon else ""
+    return (f'<a class="tile{" soon" if soon else ""}" href="{href}" style="--c:{s["color"]}">'
+            f'<span class="ico">{svg(ICONS[s["icon"]])}</span>'
+            f'<span class="txt"><b>{e(s["title"][lang])}</b><small>{e(s["desc"][lang])}</small>{badge}</span>'
+            f'<span class="go">{svg(UI_ICONS["arrow"], 2.2)}</span></a>')
+
+
+def build_root():
+    langs = "".join(f'<a class="lang" data-code="{l["code"]}" href="{l["code"]}/" lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</a>'
+                    for l in LANGS)
+    heads = " · ".join(UI[c]["choose"] for c in ("de", "en"))
+    body = (f'<h1>{e(heads)}</h1><p class="lead">{e(UI["de"]["intro"])}<br>{e(UI["en"]["intro"])}</p>'
+            f'<div class="langs">{langs}</div>')
+    write("index.html", page("de", f'{D["brand"]} – Infoblätter · Information sheets', body, 0))
+
+
+def build_lang(lang):
+    ui = UI[lang]
+    # verfügbare zuerst
+    order = sorted(SHEETS, key=lambda s: not has_pdf(s["slug"], lang))
+    tiles = "".join(tile(s, lang, f'{s["slug"]}/', ui) for s in order)
+    url = f"{BASE}/{lang}/"
+    body = (f'<h1>{e(ui["title"])}</h1><p class="lead">{e(ui["intro"])}</p>'
+            f'<div class="grid two">{tiles}</div>'
+            f'<div class="actions" style="margin-top:22px"><button class="btn" type="button" data-share="{url}" '
+            f'data-title="{e(D["brand"])} – {e(ui["title"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"])}{e(ui["share_all"])}</button></div>'
+            f'<p class="note">{e(ui["note"])}</p>')
+    write(f"{lang}/index.html", page(lang, f'{D["brand"]} – {ui["title"]}', body, 1))
+
+
+def build_sheet(s, lang):
+    ui = UI[lang]
+    slug = s["slug"]
+    title = s["title"][lang]
+    ok = has_pdf(slug, lang)
+    pdf = f"../../pdf/{slug}/{lang}.pdf"
+    fname = f'{D["brand"]}_{s["file"]}_{L[lang]["file"]}.pdf'
+    url = f"{BASE}/{lang}/{slug}/"
+    if ok:
+        preview = (f'<a class="preview" href="{pdf}" target="_blank" rel="noopener">'
+                   f'<img src="../../pdf/{slug}/{lang}.jpg" alt="{e(title)}" width="600" height="849" loading="eager"></a>')
+        dis = ""
+    else:
+        preview = f'<div class="empty">{e(ui["soon"])}</div>'
+        dis = ' aria-disabled="true" tabindex="-1"'
+    actions = (f'<div class="actions">'
+               f'<a class="btn primary" href="{pdf}" target="_blank" rel="noopener"{dis}>{svg(UI_ICONS["view"])}{e(ui["open"])}</a>'
+               f'<a class="btn" href="{pdf}" download="{e(fname)}"{dis}>{svg(UI_ICONS["download"])}{e(ui["download"])}</a>'
+               f'<button class="btn" type="button" data-share="{url}" data-title="{e(title)} – {e(D["brand"])}" '
+               f'data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"])}{e(ui["share"])}</button></div>')
+    chips = "".join(
+        f'<a class="chip{" on" if l["code"] == lang else ""}{"" if has_pdf(slug, l["code"]) else " off"}" '
+        f'href="../../{l["code"]}/{slug}/" lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</a>'
+        for l in LANGS)
+    others = "".join(tile(o, lang, f'../{o["slug"]}/', ui) for o in SHEETS if o is not s)
+    body = (f'<section class="hero" style="--c:{s["color"]}"><span class="ico">{svg(ICONS[s["icon"]])}</span>'
+            f'<h1>{e(title)}</h1><p>{e(s["desc"][lang])}</p></section>'
+            f'<div style="--c:{s["color"]}">{preview}{actions}</div>'
+            f'<h2>{e(ui["other_lang"])}</h2><div class="chips">{chips}</div>'
+            f'<h2>{e(ui["more"])}</h2><div class="grid">{others}</div>'
+            f'<p class="note">{e(ui["note"])}</p>')
+    write(f"{lang}/{slug}/index.html", page(lang, f'{title} – {D["brand"]}', body, 2, s["desc"][lang]))
+
+
+def thumbnails():
+    if not shutil.which("pdftoppm"):
+        print("! pdftoppm fehlt – Vorschaubilder übersprungen")
+        return
+    for pdf in (ROOT / "pdf").glob("*/*.pdf"):
+        jpg = pdf.with_suffix(".jpg")
+        if jpg.exists() and jpg.stat().st_mtime >= pdf.stat().st_mtime:
+            continue
+        stem = str(pdf.with_suffix(""))
+        subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-jpeg", "-jpegopt", "quality=82",
+                        "-scale-to-x", "600", "-scale-to-y", "-1", str(pdf), stem], check=True)
+        print("  Vorschau:", jpg.relative_to(ROOT))
+
+
+def qrcodes():
+    try:
+        import qrcode
+        import qrcode.image.svg
+    except ImportError:
+        print("! Python-Paket qrcode fehlt (pip install qrcode) – QR-Codes übersprungen")
+        return
+    for s in SHEETS:
+        for l in LANGS:
+            url = f'{BASE}/{l["code"]}/{s["slug"]}/'
+            out = ROOT / "qr" / l["code"]
+            out.mkdir(parents=True, exist_ok=True)
+            qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2, box_size=20)
+            qr.add_data(url)
+            qr.make(fit=True)
+            qr.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(out / f'{s["slug"]}.svg')
+            qr.make_image(fill_color="#1D1B2F", back_color="white").save(out / f'{s["slug"]}.png')
+
+
+def legal_page(slug, title, inner):
+    body = f'<div class="legal"><h1>{e(title)}</h1>{inner}</div>'
+    write(f"{slug}/index.html", page("de", f'{title} – {D["brand"]}', body, 1))
+
+
+def main():
+    thumbnails()
+    build_root()
+    for l in LANGS:
+        build_lang(l["code"])
+        for s in SHEETS:
+            build_sheet(s, l["code"])
+    for slug in ("impressum", "datenschutz"):
+        src = ROOT / "data" / f"{slug}.html"
+        if src.exists():
+            legal_page(slug, "Impressum" if slug == "impressum" else "Datenschutz", src.read_text(encoding="utf-8"))
+    qrcodes()
+    n = sum(has_pdf(s["slug"], l["code"]) for s in SHEETS for l in LANGS)
+    print(f"Fertig: {len(SHEETS)} Blätter × {len(LANGS)} Sprachen, {n} PDFs vorhanden.")
+
+
+if __name__ == "__main__":
+    main()
