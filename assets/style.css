@@ -82,3 +82,8 @@ footer nav{display:flex;gap:14px}
 button.chip{font:inherit;cursor:pointer;color:inherit}
 footer nav{flex-wrap:wrap}
 @media(max-width:480px){.opt .ico{display:none}.opt{border-inline-start:5px solid var(--c,var(--line))}.opt:has(input:checked){border-inline-start-color:var(--c,var(--ink))}}
+.prolink{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border-radius:var(--r);border:1.5px dashed #cfc6b6;text-decoration:none;background:transparent}
+.prolink svg{width:24px;height:24px;flex:none}
+.prolink b{display:block;font:700 1.02rem/1.2 var(--head)}
+.prolink small{display:block;color:var(--muted);font-size:.92rem}
+.prolink:hover{border-style:solid;border-color:var(--ink)}

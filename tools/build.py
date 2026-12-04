@@ -107,7 +107,9 @@ def build_root():
                     for l in LANGS)
     heads = " · ".join(UI[c]["choose"] for c in ("de", "en"))
     body = (f'<h1>{e(heads)}</h1><p class="lead">{e(UI["de"]["intro"])}<br>{e(UI["en"]["intro"])}</p>'
-            f'<div class="langs">{langs}</div>')
+            f'<div class="langs">{langs}</div>'
+            f'<a class="prolink" href="fachleute/">{svg(UI_ICONS["download"])}<span><b>Für Behandelnde</b>'
+            f'<small>Alle Blätter gebündelt als ZIP herunterladen</small></span></a>')
     write("index.html", page("de", f'{D["brand"]} – Infoblätter · Information sheets', body, 0))
 
 
@@ -121,6 +123,8 @@ def build_lang(lang):
             f'<div class="grid two">{tiles}</div>'
             f'<div class="actions" style="margin-top:22px"><button class="btn" type="button" data-share="{url}" '
             f'data-title="{e(D["brand"])} – {e(ui["title"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"])}{e(ui["share_all"])}</button></div>'
+            f'<a class="prolink" href="../fachleute/">{svg(UI_ICONS["download"])}<span><b>{e(ui["pro"])}</b>'
+            f'<small>PDF · ZIP</small></span></a>'
             f'<p class="note">{e(ui["note"])}</p>')
     write(f"{lang}/index.html", page(lang, f'{D["brand"]} – {ui["title"]}', body, 1))
 
