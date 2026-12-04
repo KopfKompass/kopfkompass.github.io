@@ -52,7 +52,7 @@ def has_pdf(slug, lang):
     return (ROOT / "pdf" / slug / f"{lang}.pdf").exists()
 
 
-def page(lang, title, body, depth, desc=""):
+def page(lang, title, body, depth, desc="", extra=""):
     """depth = Anzahl Ordnerebenen unter der Wurzel (für relative Pfade)."""
     up = "../" * depth
     l = L.get(lang, L["de"])
@@ -78,10 +78,10 @@ def page(lang, title, body, depth, desc=""):
 <main>
 {body}
 </main>
-<footer><span>{e(ui['free'])}</span><nav><a href="{up}impressum/">{e(ui['imprint'])}</a><a href="{up}datenschutz/">{e(ui['privacy'])}</a></nav></footer>
+<footer><span>{e(ui['free'])}</span><nav><a href="{up}fachleute/"><b>{e(ui['pro'])}</b></a><a href="{up}impressum/">{e(ui['imprint'])}</a><a href="{up}datenschutz/">{e(ui['privacy'])}</a></nav></footer>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="{up}assets/app.js" defer></script>
+<script src="{up}assets/app.js" defer></script>{extra}
 </body>
 </html>
 """
@@ -192,6 +192,49 @@ def qrcodes():
             qr.make_image(fill_color="#1D1B2F", back_color="white").save(out / f'{s["slug"]}.png')
 
 
+def build_pro():
+    files = []
+    for s in SHEETS:
+        for l in LANGS:
+            p = ROOT / "pdf" / s["slug"] / f'{l["code"]}.pdf'
+            if p.exists():
+                files.append({"s": s["slug"], "l": l["code"], "size": p.stat().st_size,
+                              "path": f'pdf/{s["slug"]}/{l["code"]}.pdf',
+                              "name": f'{D["brand"]}/{s["file"]}/{D["brand"]}_{s["file"]}_{l["file"]}.pdf'})
+    have_s = {f["s"] for f in files}; have_l = {f["l"] for f in files}
+    sheets = "".join(
+        f'<label class="opt" style="--c:{s["color"]}"><input type="checkbox" name="s" value="{s["slug"]}" checked>'
+        f'<span class="ico">{svg(ICONS[s["icon"]])}</span><span>{e(s["title"]["de"])}</span></label>'
+        for s in SHEETS if s["slug"] in have_s)
+    langs = "".join(
+        f'<label class="opt"><input type="checkbox" name="l" value="{l["code"]}" checked>'
+        f'<span lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</span></label>'
+        for l in LANGS if l["code"] in have_l)
+    body = f"""<h1>Für Behandelnde</h1>
+<p class="lead">Alle Infoblätter gebündelt als ZIP – zum Ausdrucken, für die Gruppe oder fürs Klinik-Laufwerk. Kostenlos, ohne Anmeldung.</p>
+<div class="chips" style="margin-bottom:8px">
+<button type="button" class="chip" data-preset="all">Alles</button>
+<button type="button" class="chip" data-preset="de">Nur Deutsch</button>
+<button type="button" class="chip" data-preset="none">Auswahl leeren</button>
+</div>
+<h2>Blätter</h2><div class="opts">{sheets}</div>
+<h2>Sprachen</h2><div class="opts">{langs}</div>
+<h2>Extras</h2><div class="opts one"><label class="opt"><input type="checkbox" id="qr"><span>QR-Codes als Bilder (PNG) beilegen</span></label></div>
+<div class="actions" style="margin-top:22px">
+<button class="btn primary" type="button" id="zipbtn">{svg(UI_ICONS["download"])}<span>ZIP herunterladen</span></button>
+<p class="note" id="sum" style="margin:0;text-align:center"></p>
+</div>
+<h2>Link für Patient:innen</h2>
+<p>Alle Blätter in allen Sprachen: <a href="../"><b>kopfkompass.github.io</b></a> – jedes Blatt hat auf Seite 1 einen QR-Code zur Online-Fassung.</p>
+<p class="note">Die Übersetzungen wurden sorgfältig erstellt, aber nicht in jedem Fall muttersprachlich geprüft. Die Blätter ersetzen keine Behandlung.</p>"""
+    data = json.dumps(files, ensure_ascii=False)
+    extra = f"""<script src="../assets/fflate.min.js"></script>
+<script>window.KK_FILES={data};</script>
+<script src="../assets/bundle.js" defer></script>"""
+    write("fachleute/index.html", page("de", f'Für Behandelnde – {D["brand"]}', body, 1,
+          "Alle Infoblätter von KopfKompass gebündelt als ZIP herunterladen.", extra))
+
+
 def legal_page(slug, title, inner):
     body = f'<div class="legal"><h1>{e(title)}</h1>{inner}</div>'
     write(f"{slug}/index.html", page("de", f'{title} – {D["brand"]}', body, 1))
@@ -204,6 +247,7 @@ def main():
         build_lang(l["code"])
         for s in SHEETS:
             build_sheet(s, l["code"])
+    build_pro()
     for slug in ("impressum", "datenschutz"):
         src = ROOT / "data" / f"{slug}.html"
         if src.exists():

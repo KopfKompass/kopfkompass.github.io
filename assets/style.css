@@ -71,3 +71,14 @@ footer nav{display:flex;gap:14px}
 .legal p,.legal li{color:var(--ink)}
 [dir=rtl] .go{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:1fr}
+@media(min-width:600px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{min-width:0;hyphens:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;min-height:52px}
+.opt input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
+.opt .ico{width:34px;height:34px}
+.opt .ico svg{width:20px;height:20px}
+.opt:has(input:checked){border-color:var(--ink)}
+button.chip{font:inherit;cursor:pointer;color:inherit}
+footer nav{flex-wrap:wrap}
+@media(max-width:480px){.opt .ico{display:none}.opt{border-inline-start:5px solid var(--c,var(--line))}.opt:has(input:checked){border-inline-start-color:var(--c,var(--ink))}}

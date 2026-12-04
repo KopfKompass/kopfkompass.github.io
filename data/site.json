@@ -74,7 +74,8 @@
    "note": "Diese Blätter ersetzen keine Behandlung.",
    "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung",
    "imprint": "Impressum",
-   "privacy": "Datenschutz"
+   "privacy": "Datenschutz",
+   "pro": "Für Behandelnde"
   },
   "en": {
    "choose": "Choose your language",
@@ -92,7 +93,8 @@
    "note": "These sheets do not replace treatment.",
    "free": "Free · No sign-up · No ads",
    "imprint": "Legal notice",
-   "privacy": "Privacy"
+   "privacy": "Privacy",
+   "pro": "For professionals"
   },
   "pl": {
    "choose": "Wybierz język",
@@ -110,7 +112,8 @@
    "note": "Te materiały nie zastępują leczenia.",
    "free": "Bezpłatnie · Bez rejestracji · Bez reklam",
    "imprint": "Nota prawna",
-   "privacy": "Prywatność"
+   "privacy": "Prywatność",
+   "pro": "Dla specjalistów"
   },
   "es": {
    "choose": "Elige tu idioma",
@@ -128,7 +131,8 @@
    "note": "Estas hojas no sustituyen un tratamiento.",
    "free": "Gratis · Sin registro · Sin anuncios",
    "imprint": "Aviso legal",
-   "privacy": "Privacidad"
+   "privacy": "Privacidad",
+   "pro": "Para profesionales"
   },
   "tr": {
    "choose": "Dilinizi seçin",
@@ -146,7 +150,8 @@
    "note": "Bu broşürler tedavinin yerini tutmaz.",
    "free": "Ücretsiz · Kayıt yok · Reklam yok",
    "imprint": "Künye",
-   "privacy": "Gizlilik"
+   "privacy": "Gizlilik",
+   "pro": "Uzmanlar için"
   },
   "ar": {
    "choose": "اختر لغتك",
@@ -164,7 +169,8 @@
    "note": "هذه الأوراق لا تُغني عن العلاج.",
    "free": "مجاني · بدون تسجيل · بدون إعلانات",
    "imprint": "بيانات الناشر",
-   "privacy": "الخصوصية"
+   "privacy": "الخصوصية",
+   "pro": "للمختصين"
   },
   "ro": {
    "choose": "Alegeți limba",
@@ -182,7 +188,8 @@
    "note": "Aceste fișe nu înlocuiesc tratamentul.",
    "free": "Gratuit · Fără înregistrare · Fără reclame",
    "imprint": "Mențiuni legale",
-   "privacy": "Confidențialitate"
+   "privacy": "Confidențialitate",
+   "pro": "Pentru specialiști"
   },
   "ru": {
    "choose": "Выберите язык",
@@ -200,7 +207,8 @@
    "note": "Эти материалы не заменяют лечение.",
    "free": "Бесплатно · Без регистрации · Без рекламы",
    "imprint": "Выходные данные",
-   "privacy": "Конфиденциальность"
+   "privacy": "Конфиденциальность",
+   "pro": "Для специалистов"
   },
   "uk": {
    "choose": "Оберіть мову",
@@ -218,7 +226,8 @@
    "note": "Ці матеріали не замінюють лікування.",
    "free": "Безкоштовно · Без реєстрації · Без реклами",
    "imprint": "Вихідні дані",
-   "privacy": "Конфіденційність"
+   "privacy": "Конфіденційність",
+   "pro": "Для фахівців"
   }
  },
  "sheets": [
