@@ -1,46 +1,422 @@
 {
-  "base_url": "https://kopfkompass.github.io",
-  "brand": "KopfKompass",
-  "languages": [
-    {"code": "de", "name": "Deutsch",     "file": "Deutsch",    "dir": "ltr"},
-    {"code": "en", "name": "English",     "file": "Englisch",   "dir": "ltr"},
-    {"code": "pl", "name": "Polski",      "file": "Polnisch",   "dir": "ltr"},
-    {"code": "es", "name": "Español",     "file": "Spanisch",   "dir": "ltr"},
-    {"code": "tr", "name": "Türkçe",      "file": "Tuerkisch",  "dir": "ltr"},
-    {"code": "ar", "name": "العربية",     "file": "Arabisch",   "dir": "rtl"},
-    {"code": "ro", "name": "Română",      "file": "Rumaenisch", "dir": "ltr"},
-    {"code": "ru", "name": "Русский",     "file": "Russisch",   "dir": "ltr"},
-    {"code": "uk", "name": "Українська",  "file": "Ukrainisch", "dir": "ltr"}
-  ],
-  "ui": {
-    "de": {"choose": "Sprache wählen", "title": "Infoblätter", "intro": "Kostenlose Infoblätter zum Herunterladen, Ausdrucken und Teilen.", "open": "Ansehen & drucken", "download": "Herunterladen", "share": "Teilen", "share_all": "Link zu allen Blättern teilen", "copied": "Link kopiert", "other_lang": "Andere Sprachen", "more": "Weitere Blätter", "soon": "In dieser Sprache bald verfügbar", "back": "Alle Blätter", "note": "Diese Blätter ersetzen keine Behandlung.", "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung", "imprint": "Impressum", "privacy": "Datenschutz"},
-    "en": {"choose": "Choose your language", "title": "Information sheets", "intro": "Free information sheets to download, print and share.", "open": "View & print", "download": "Download", "share": "Share", "share_all": "Share link to all sheets", "copied": "Link copied", "other_lang": "Other languages", "more": "More sheets", "soon": "Coming soon in this language", "back": "All sheets", "note": "These sheets do not replace treatment.", "free": "Free · No sign-up · No ads", "imprint": "Legal notice", "privacy": "Privacy"},
-    "pl": {"choose": "Wybierz język", "title": "Karty informacyjne", "intro": "Bezpłatne karty informacyjne do pobrania, wydruku i udostępnienia.", "open": "Zobacz i drukuj", "download": "Pobierz", "share": "Udostępnij", "share_all": "Udostępnij link do wszystkich kart", "copied": "Link skopiowany", "other_lang": "Inne języki", "more": "Więcej kart", "soon": "Wkrótce w tym języku", "back": "Wszystkie karty", "note": "Te materiały nie zastępują leczenia.", "free": "Bezpłatnie · Bez rejestracji · Bez reklam", "imprint": "Nota prawna", "privacy": "Prywatność"},
-    "es": {"choose": "Elige tu idioma", "title": "Hojas informativas", "intro": "Hojas informativas gratuitas para descargar, imprimir y compartir.", "open": "Ver e imprimir", "download": "Descargar", "share": "Compartir", "share_all": "Compartir enlace a todas las hojas", "copied": "Enlace copiado", "other_lang": "Otros idiomas", "more": "Más hojas", "soon": "Pronto en este idioma", "back": "Todas las hojas", "note": "Estas hojas no sustituyen un tratamiento.", "free": "Gratis · Sin registro · Sin anuncios", "imprint": "Aviso legal", "privacy": "Privacidad"},
-    "tr": {"choose": "Dilinizi seçin", "title": "Bilgi broşürleri", "intro": "İndirmek, yazdırmak ve paylaşmak için ücretsiz bilgi broşürleri.", "open": "Görüntüle ve yazdır", "download": "İndir", "share": "Paylaş", "share_all": "Tüm broşürlerin bağlantısını paylaş", "copied": "Bağlantı kopyalandı", "other_lang": "Diğer diller", "more": "Diğer broşürler", "soon": "Bu dilde yakında", "back": "Tüm broşürler", "note": "Bu broşürler tedavinin yerini tutmaz.", "free": "Ücretsiz · Kayıt yok · Reklam yok", "imprint": "Künye", "privacy": "Gizlilik"},
-    "ar": {"choose": "اختر لغتك", "title": "أوراق معلومات", "intro": "أوراق معلومات مجانية للتنزيل والطباعة والمشاركة.", "open": "عرض وطباعة", "download": "تنزيل", "share": "مشاركة", "share_all": "مشاركة رابط جميع الأوراق", "copied": "تم نسخ الرابط", "other_lang": "لغات أخرى", "more": "أوراق أخرى", "soon": "قريبًا بهذه اللغة", "back": "جميع الأوراق", "note": "هذه الأوراق لا تُغني عن العلاج.", "free": "مجاني · بدون تسجيل · بدون إعلانات", "imprint": "بيانات الناشر", "privacy": "الخصوصية"},
-    "ro": {"choose": "Alegeți limba", "title": "Fișe informative", "intro": "Fișe informative gratuite de descărcat, imprimat și distribuit.", "open": "Vezi și tipărește", "download": "Descarcă", "share": "Distribuie", "share_all": "Distribuie linkul către toate fișele", "copied": "Link copiat", "other_lang": "Alte limbi", "more": "Alte fișe", "soon": "În curând în această limbă", "back": "Toate fișele", "note": "Aceste fișe nu înlocuiesc tratamentul.", "free": "Gratuit · Fără înregistrare · Fără reclame", "imprint": "Mențiuni legale", "privacy": "Confidențialitate"},
-    "ru": {"choose": "Выберите язык", "title": "Информационные листки", "intro": "Бесплатные материалы: скачать, распечатать, поделиться.", "open": "Открыть и распечатать", "download": "Скачать", "share": "Поделиться", "share_all": "Поделиться ссылкой на все листки", "copied": "Ссылка скопирована", "other_lang": "Другие языки", "more": "Другие листки", "soon": "Скоро на этом языке", "back": "Все листки", "note": "Эти материалы не заменяют лечение.", "free": "Бесплатно · Без регистрации · Без рекламы", "imprint": "Выходные данные", "privacy": "Конфиденциальность"},
-    "uk": {"choose": "Оберіть мову", "title": "Інформаційні листки", "intro": "Безкоштовні матеріали: завантажити, роздрукувати, поділитися.", "open": "Відкрити й роздрукувати", "download": "Завантажити", "share": "Поділитися", "share_all": "Поділитися посиланням на всі листки", "copied": "Посилання скопійовано", "other_lang": "Інші мови", "more": "Інші листки", "soon": "Незабаром цією мовою", "back": "Усі листки", "note": "Ці матеріали не замінюють лікування.", "free": "Безкоштовно · Без реєстрації · Без реклами", "imprint": "Вихідні дані", "privacy": "Конфіденційність"}
+ "base_url": "https://kopfkompass.github.io",
+ "brand": "KopfKompass",
+ "languages": [
+  {
+   "code": "de",
+   "name": "Deutsch",
+   "file": "Deutsch",
+   "dir": "ltr"
   },
-  "sheets": [
-    {"slug": "schlaf", "file": "Schlaf", "color": "#262F6E", "icon": "moon",
-     "title": {"de": "Schlaf", "en": "Sleep", "pl": "Sen", "es": "Sueño", "tr": "Uyku", "ar": "النوم", "ro": "Somn", "ru": "Сон", "uk": "Сон"},
-     "desc": {"de": "Besser schlafen: kleine Schritte, die helfen", "en": "Sleep better: small steps that help", "pl": "Lepszy sen: małe kroki, które pomagają", "es": "Dormir mejor: pequeños pasos que ayudan", "tr": "Daha iyi uyku: yardımcı olan küçük adımlar", "ar": "نوم أفضل: خطوات صغيرة تساعد", "ro": "Somn mai bun: pași mici care ajută", "ru": "Лучше спать: маленькие шаги, которые помогают", "uk": "Краще спати: маленькі кроки, що допомагають"}},
-    {"slug": "lebenslinie", "file": "Lebenslinie", "color": "#D9661C", "icon": "line",
-     "title": {"de": "Lebenslinie", "en": "Life line", "pl": "Linia życia", "es": "Línea de vida", "tr": "Yaşam çizgisi", "ar": "خط الحياة", "ro": "Linia vieții", "ru": "Линия жизни", "uk": "Лінія життя"},
-     "desc": {"de": "Wichtige Ereignisse im eigenen Leben aufschreiben", "en": "Write down important events in your life", "pl": "Zapisz ważne wydarzenia ze swojego życia", "es": "Anota los acontecimientos importantes de tu vida", "tr": "Hayatınızdaki önemli olayları yazın", "ar": "اكتب الأحداث المهمة في حياتك", "ro": "Notați evenimentele importante din viața dvs.", "ru": "Запишите важные события своей жизни", "uk": "Запишіть важливі події свого життя"}},
-    {"slug": "gruebeln", "file": "Gruebeln", "color": "#6A4BA6", "icon": "spiral",
-     "title": {"de": "Grübeln", "en": "Overthinking", "pl": "Zamartwianie się", "es": "Rumiación", "tr": "Aşırı düşünme", "ar": "التفكير المفرط", "ro": "Ruminație", "ru": "Зацикливание на мыслях", "uk": "Зациклення на думках"},
-     "desc": {"de": "Wenn die Gedanken immer wieder kreisen", "en": "When thoughts keep going round in circles", "pl": "Gdy myśli ciągle krążą", "es": "Cuando los pensamientos dan vueltas sin parar", "tr": "Düşünceler durmadan döndüğünde", "ar": "عندما تدور الأفكار بلا توقف", "ro": "Când gândurile se învârt în cerc", "ru": "Когда мысли ходят по кругу", "uk": "Коли думки ходять по колу"}},
-    {"slug": "skills", "file": "Skills", "color": "#1E6E8C", "icon": "anchor",
-     "title": {"de": "Skills", "en": "Skills", "pl": "Umiejętności", "es": "Habilidades", "tr": "Beceriler", "ar": "المهارات", "ro": "Abilități", "ru": "Навыки", "uk": "Навички"},
-     "desc": {"de": "Hilfen bei starken Gefühlen, Anspannung und Schmerz", "en": "Help with strong feelings, tension and pain", "pl": "Pomoc przy silnych emocjach, napięciu i bólu", "es": "Ayuda con emociones fuertes, tensión y dolor", "tr": "Yoğun duygular, gerginlik ve ağrı için yardım", "ar": "مساعدة عند المشاعر القوية والتوتر والألم", "ro": "Ajutor la emoții puternice, tensiune și durere", "ru": "Помощь при сильных чувствах, напряжении и боли", "uk": "Допомога при сильних почуттях, напрузі та болю"}},
-    {"slug": "angst", "file": "Angst", "color": "#CC4A2E", "icon": "bell",
-     "title": {"de": "Angst", "en": "Anxiety", "pl": "Lęk", "es": "Ansiedad", "tr": "Kaygı", "ar": "القلق", "ro": "Anxietate", "ru": "Тревога", "uk": "Тривога"},
-     "desc": {"de": "Angst verstehen und Schritt für Schritt begegnen", "en": "Understand anxiety and face it step by step", "pl": "Zrozumieć lęk i krok po kroku stawić mu czoła", "es": "Entender la ansiedad y afrontarla paso a paso", "tr": "Kaygıyı anlamak ve adım adım yüzleşmek", "ar": "فهم القلق ومواجهته خطوة بخطوة", "ro": "Înțelegerea anxietății și confruntarea ei pas cu pas", "ru": "Понять тревогу и шаг за шагом справляться с ней", "uk": "Зрозуміти тривогу й крок за кроком долати її"}},
-    {"slug": "achtsamkeit", "file": "Achtsamkeit", "color": "#4F7F57", "icon": "breath",
-     "title": {"de": "Achtsamkeit", "en": "Mindfulness", "pl": "Uważność", "es": "Atención plena", "tr": "Farkındalık", "ar": "اليقظة الذهنية", "ro": "Atenție conștientă", "ru": "Осознанность", "uk": "Усвідомленість"},
-     "desc": {"de": "Aufmerksamkeit trainieren, Moment für Moment", "en": "Train your attention, moment by moment", "pl": "Ćwicz uwagę, chwila po chwili", "es": "Entrena tu atención, momento a momento", "tr": "Dikkatinizi an be an çalıştırın", "ar": "درّب انتباهك لحظة بلحظة", "ro": "Antrenați-vă atenția, clipă de clipă", "ru": "Тренируйте внимание, момент за моментом", "uk": "Тренуйте увагу, мить за миттю"}}
-  ]
+  {
+   "code": "en",
+   "name": "English",
+   "file": "Englisch",
+   "dir": "ltr"
+  },
+  {
+   "code": "pl",
+   "name": "Polski",
+   "file": "Polnisch",
+   "dir": "ltr"
+  },
+  {
+   "code": "es",
+   "name": "Español",
+   "file": "Spanisch",
+   "dir": "ltr"
+  },
+  {
+   "code": "tr",
+   "name": "Türkçe",
+   "file": "Tuerkisch",
+   "dir": "ltr"
+  },
+  {
+   "code": "ar",
+   "name": "العربية",
+   "file": "Arabisch",
+   "dir": "rtl"
+  },
+  {
+   "code": "ro",
+   "name": "Română",
+   "file": "Rumaenisch",
+   "dir": "ltr"
+  },
+  {
+   "code": "ru",
+   "name": "Русский",
+   "file": "Russisch",
+   "dir": "ltr"
+  },
+  {
+   "code": "uk",
+   "name": "Українська",
+   "file": "Ukrainisch",
+   "dir": "ltr"
+  }
+ ],
+ "ui": {
+  "de": {
+   "choose": "Sprache wählen",
+   "title": "Infoblätter",
+   "intro": "Kostenlose Infoblätter zum Herunterladen, Ausdrucken und Teilen.",
+   "open": "Ansehen & drucken",
+   "download": "Herunterladen",
+   "share": "Teilen",
+   "share_all": "Link zu allen Blättern teilen",
+   "copied": "Link kopiert",
+   "other_lang": "Andere Sprachen",
+   "more": "Weitere Blätter",
+   "soon": "In dieser Sprache bald verfügbar",
+   "back": "Alle Blätter",
+   "note": "Diese Blätter ersetzen keine Behandlung.",
+   "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung",
+   "imprint": "Impressum",
+   "privacy": "Datenschutz"
+  },
+  "en": {
+   "choose": "Choose your language",
+   "title": "Information sheets",
+   "intro": "Free information sheets to download, print and share.",
+   "open": "View & print",
+   "download": "Download",
+   "share": "Share",
+   "share_all": "Share link to all sheets",
+   "copied": "Link copied",
+   "other_lang": "Other languages",
+   "more": "More sheets",
+   "soon": "Coming soon in this language",
+   "back": "All sheets",
+   "note": "These sheets do not replace treatment.",
+   "free": "Free · No sign-up · No ads",
+   "imprint": "Legal notice",
+   "privacy": "Privacy"
+  },
+  "pl": {
+   "choose": "Wybierz język",
+   "title": "Karty informacyjne",
+   "intro": "Bezpłatne karty informacyjne do pobrania, wydruku i udostępnienia.",
+   "open": "Zobacz i drukuj",
+   "download": "Pobierz",
+   "share": "Udostępnij",
+   "share_all": "Udostępnij link do wszystkich kart",
+   "copied": "Link skopiowany",
+   "other_lang": "Inne języki",
+   "more": "Więcej kart",
+   "soon": "Wkrótce w tym języku",
+   "back": "Wszystkie karty",
+   "note": "Te materiały nie zastępują leczenia.",
+   "free": "Bezpłatnie · Bez rejestracji · Bez reklam",
+   "imprint": "Nota prawna",
+   "privacy": "Prywatność"
+  },
+  "es": {
+   "choose": "Elige tu idioma",
+   "title": "Hojas informativas",
+   "intro": "Hojas informativas gratuitas para descargar, imprimir y compartir.",
+   "open": "Ver e imprimir",
+   "download": "Descargar",
+   "share": "Compartir",
+   "share_all": "Compartir enlace a todas las hojas",
+   "copied": "Enlace copiado",
+   "other_lang": "Otros idiomas",
+   "more": "Más hojas",
+   "soon": "Pronto en este idioma",
+   "back": "Todas las hojas",
+   "note": "Estas hojas no sustituyen un tratamiento.",
+   "free": "Gratis · Sin registro · Sin anuncios",
+   "imprint": "Aviso legal",
+   "privacy": "Privacidad"
+  },
+  "tr": {
+   "choose": "Dilinizi seçin",
+   "title": "Bilgi broşürleri",
+   "intro": "İndirmek, yazdırmak ve paylaşmak için ücretsiz bilgi broşürleri.",
+   "open": "Görüntüle ve yazdır",
+   "download": "İndir",
+   "share": "Paylaş",
+   "share_all": "Tüm broşürlerin bağlantısını paylaş",
+   "copied": "Bağlantı kopyalandı",
+   "other_lang": "Diğer diller",
+   "more": "Diğer broşürler",
+   "soon": "Bu dilde yakında",
+   "back": "Tüm broşürler",
+   "note": "Bu broşürler tedavinin yerini tutmaz.",
+   "free": "Ücretsiz · Kayıt yok · Reklam yok",
+   "imprint": "Künye",
+   "privacy": "Gizlilik"
+  },
+  "ar": {
+   "choose": "اختر لغتك",
+   "title": "أوراق معلومات",
+   "intro": "أوراق معلومات مجانية للتنزيل والطباعة والمشاركة.",
+   "open": "عرض وطباعة",
+   "download": "تنزيل",
+   "share": "مشاركة",
+   "share_all": "مشاركة رابط جميع الأوراق",
+   "copied": "تم نسخ الرابط",
+   "other_lang": "لغات أخرى",
+   "more": "أوراق أخرى",
+   "soon": "قريبًا بهذه اللغة",
+   "back": "جميع الأوراق",
+   "note": "هذه الأوراق لا تُغني عن العلاج.",
+   "free": "مجاني · بدون تسجيل · بدون إعلانات",
+   "imprint": "بيانات الناشر",
+   "privacy": "الخصوصية"
+  },
+  "ro": {
+   "choose": "Alegeți limba",
+   "title": "Fișe informative",
+   "intro": "Fișe informative gratuite de descărcat, imprimat și distribuit.",
+   "open": "Vezi și tipărește",
+   "download": "Descarcă",
+   "share": "Distribuie",
+   "share_all": "Distribuie linkul către toate fișele",
+   "copied": "Link copiat",
+   "other_lang": "Alte limbi",
+   "more": "Alte fișe",
+   "soon": "În curând în această limbă",
+   "back": "Toate fișele",
+   "note": "Aceste fișe nu înlocuiesc tratamentul.",
+   "free": "Gratuit · Fără înregistrare · Fără reclame",
+   "imprint": "Mențiuni legale",
+   "privacy": "Confidențialitate"
+  },
+  "ru": {
+   "choose": "Выберите язык",
+   "title": "Информационные листки",
+   "intro": "Бесплатные материалы: скачать, распечатать, поделиться.",
+   "open": "Открыть и распечатать",
+   "download": "Скачать",
+   "share": "Поделиться",
+   "share_all": "Поделиться ссылкой на все листки",
+   "copied": "Ссылка скопирована",
+   "other_lang": "Другие языки",
+   "more": "Другие листки",
+   "soon": "Скоро на этом языке",
+   "back": "Все листки",
+   "note": "Эти материалы не заменяют лечение.",
+   "free": "Бесплатно · Без регистрации · Без рекламы",
+   "imprint": "Выходные данные",
+   "privacy": "Конфиденциальность"
+  },
+  "uk": {
+   "choose": "Оберіть мову",
+   "title": "Інформаційні листки",
+   "intro": "Безкоштовні матеріали: завантажити, роздрукувати, поділитися.",
+   "open": "Відкрити й роздрукувати",
+   "download": "Завантажити",
+   "share": "Поділитися",
+   "share_all": "Поділитися посиланням на всі листки",
+   "copied": "Посилання скопійовано",
+   "other_lang": "Інші мови",
+   "more": "Інші листки",
+   "soon": "Незабаром цією мовою",
+   "back": "Усі листки",
+   "note": "Ці матеріали не замінюють лікування.",
+   "free": "Безкоштовно · Без реєстрації · Без реклами",
+   "imprint": "Вихідні дані",
+   "privacy": "Конфіденційність"
+  }
+ },
+ "sheets": [
+  {
+   "slug": "schlaf",
+   "file": "Schlaf",
+   "color": "#262F6E",
+   "icon": "moon",
+   "title": {
+    "de": "Schlaf",
+    "en": "Sleep",
+    "pl": "Sen",
+    "es": "Sueño",
+    "tr": "Uyku",
+    "ar": "النوم",
+    "ro": "Somn",
+    "ru": "Сон",
+    "uk": "Сон"
+   },
+   "desc": {
+    "de": "Besser schlafen: kleine Schritte, die helfen",
+    "en": "Sleep better: small steps that help",
+    "pl": "Lepszy sen: małe kroki, które pomagają",
+    "es": "Dormir mejor: pequeños pasos que ayudan",
+    "tr": "Daha iyi uyku: yardımcı olan küçük adımlar",
+    "ar": "نوم أفضل: خطوات صغيرة تساعد",
+    "ro": "Somn mai bun: pași mici care ajută",
+    "ru": "Лучше спать: маленькие шаги, которые помогают",
+    "uk": "Краще спати: маленькі кроки, що допомагають"
+   }
+  },
+  {
+   "slug": "lebenslinie",
+   "file": "Lebenslinie",
+   "color": "#D9661C",
+   "icon": "line",
+   "title": {
+    "de": "Lebenslinie",
+    "en": "Life line",
+    "pl": "Linia życia",
+    "es": "Línea de vida",
+    "tr": "Yaşam çizgisi",
+    "ar": "خط الحياة",
+    "ro": "Linia vieții",
+    "ru": "Линия жизни",
+    "uk": "Лінія життя"
+   },
+   "desc": {
+    "de": "Wichtige Ereignisse im eigenen Leben aufschreiben",
+    "en": "Write down important events in your life",
+    "pl": "Zapisz ważne wydarzenia ze swojego życia",
+    "es": "Anota los acontecimientos importantes de tu vida",
+    "tr": "Hayatınızdaki önemli olayları yazın",
+    "ar": "اكتب الأحداث المهمة في حياتك",
+    "ro": "Notați evenimentele importante din viața dvs.",
+    "ru": "Запишите важные события своей жизни",
+    "uk": "Запишіть важливі події свого життя"
+   }
+  },
+  {
+   "slug": "gruebeln",
+   "file": "Gruebeln",
+   "color": "#6A4BA6",
+   "icon": "spiral",
+   "title": {
+    "de": "Grübeln",
+    "en": "Overthinking",
+    "pl": "Zamartwianie się",
+    "es": "Rumiación",
+    "tr": "Aşırı düşünme",
+    "ar": "التفكير المفرط",
+    "ro": "Ruminație",
+    "ru": "Зацикливание на мыслях",
+    "uk": "Зациклення на думках"
+   },
+   "desc": {
+    "de": "Wenn die Gedanken immer wieder kreisen",
+    "en": "When thoughts keep going round in circles",
+    "pl": "Gdy myśli ciągle krążą",
+    "es": "Cuando los pensamientos dan vueltas sin parar",
+    "tr": "Düşünceler durmadan döndüğünde",
+    "ar": "عندما تدور الأفكار بلا توقف",
+    "ro": "Când gândurile se învârt în cerc",
+    "ru": "Когда мысли ходят по кругу",
+    "uk": "Коли думки ходять по колу"
+   }
+  },
+  {
+   "slug": "skills",
+   "file": "Skills",
+   "color": "#1E6E8C",
+   "icon": "anchor",
+   "title": {
+    "de": "Skills",
+    "en": "Skills",
+    "pl": "Umiejętności",
+    "es": "Habilidades",
+    "tr": "Beceriler",
+    "ar": "المهارات",
+    "ro": "Abilități",
+    "ru": "Навыки",
+    "uk": "Навички"
+   },
+   "desc": {
+    "de": "Hilfen bei starken Gefühlen, Anspannung und Schmerz",
+    "en": "Help with strong feelings, tension and pain",
+    "pl": "Pomoc przy silnych emocjach, napięciu i bólu",
+    "es": "Ayuda con emociones fuertes, tensión y dolor",
+    "tr": "Yoğun duygular, gerginlik ve ağrı için yardım",
+    "ar": "مساعدة عند المشاعر القوية والتوتر والألم",
+    "ro": "Ajutor la emoții puternice, tensiune și durere",
+    "ru": "Помощь при сильных чувствах, напряжении и боли",
+    "uk": "Допомога при сильних почуттях, напрузі та болю"
+   }
+  },
+  {
+   "slug": "angst",
+   "file": "Angst",
+   "color": "#CC4A2E",
+   "icon": "bell",
+   "title": {
+    "de": "Angst",
+    "en": "Anxiety",
+    "pl": "Lęk",
+    "es": "Ansiedad",
+    "tr": "Kaygı",
+    "ar": "القلق",
+    "ro": "Anxietate",
+    "ru": "Тревога",
+    "uk": "Тривога"
+   },
+   "desc": {
+    "de": "Angst verstehen und Schritt für Schritt begegnen",
+    "en": "Understand anxiety and face it step by step",
+    "pl": "Zrozumieć lęk i krok po kroku stawić mu czoła",
+    "es": "Entender la ansiedad y afrontarla paso a paso",
+    "tr": "Kaygıyı anlamak ve adım adım yüzleşmek",
+    "ar": "فهم القلق ومواجهته خطوة بخطوة",
+    "ro": "Înțelegerea anxietății și confruntarea ei pas cu pas",
+    "ru": "Понять тревогу и шаг за шагом справляться с ней",
+    "uk": "Зрозуміти тривогу й крок за кроком долати її"
+   }
+  },
+  {
+   "slug": "panik",
+   "file": "Panik",
+   "color": "#BE3A72",
+   "icon": "pulse",
+   "title": {
+    "de": "Panik",
+    "en": "Panic",
+    "pl": "Panika",
+    "es": "Pánico",
+    "tr": "Panik",
+    "ar": "الهلع",
+    "ro": "Panică",
+    "ru": "Паника",
+    "uk": "Паніка"
+   },
+   "desc": {
+    "de": "Was bei einer Panikattacke passiert und was hilft",
+    "en": "What happens in a panic attack and what helps",
+    "pl": "Co dzieje się podczas ataku paniki i co pomaga",
+    "es": "Qué pasa en un ataque de pánico y qué ayuda",
+    "tr": "Panik atakta ne olur ve ne yardımcı olur",
+    "ar": "ماذا يحدث في نوبة الهلع وما الذي يساعد",
+    "ro": "Ce se întâmplă într-un atac de panică și ce ajută",
+    "ru": "Что происходит при панической атаке и что помогает",
+    "uk": "Що відбувається під час панічної атаки і що допомагає"
+   }
+  },
+  {
+   "slug": "achtsamkeit",
+   "file": "Achtsamkeit",
+   "color": "#4F7F57",
+   "icon": "breath",
+   "title": {
+    "de": "Achtsamkeit",
+    "en": "Mindfulness",
+    "pl": "Uważność",
+    "es": "Atención plena",
+    "tr": "Farkındalık",
+    "ar": "اليقظة الذهنية",
+    "ro": "Atenție conștientă",
+    "ru": "Осознанность",
+    "uk": "Усвідомленість"
+   },
+   "desc": {
+    "de": "Aufmerksamkeit trainieren, Moment für Moment",
+    "en": "Train your attention, moment by moment",
+    "pl": "Ćwicz uwagę, chwila po chwili",
+    "es": "Entrena tu atención, momento a momento",
+    "tr": "Dikkatinizi an be an çalıştırın",
+    "ar": "درّب انتباهك لحظة بلحظة",
+    "ro": "Antrenați-vă atenția, clipă de clipă",
+    "ru": "Тренируйте внимание, момент за моментом",
+    "uk": "Тренуйте увагу, мить за миттю"
+   }
+  }
+ ]
 }
