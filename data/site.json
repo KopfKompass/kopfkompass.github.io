@@ -426,6 +426,34 @@
     "ru": "Тренируйте внимание, момент за моментом",
     "uk": "Тренуйте увагу, мить за миттю"
    }
+  },
+  {
+   "slug": "gefuehle",
+   "file": "Gefuehle",
+   "color": "#B5527E",
+   "icon": "palette",
+   "title": {
+    "de": "Gefühle",
+    "en": "Feelings",
+    "pl": "Uczucia",
+    "es": "Emociones",
+    "tr": "Duygular",
+    "ar": "المشاعر",
+    "ro": "Emoții",
+    "ru": "Чувства",
+    "uk": "Почуття"
+   },
+   "desc": {
+    "de": "Gefühle erkennen, benennen und zulassen",
+    "en": "Recognise, name and allow your feelings",
+    "pl": "Rozpoznawaj, nazywaj i dopuszczaj uczucia",
+    "es": "Reconocer, nombrar y permitir las emociones",
+    "tr": "Duyguları tanımak, adlandırmak ve kabul etmek",
+    "ar": "التعرّف على المشاعر وتسميتها وتقبّلها",
+    "ro": "Recunoașteți, numiți și acceptați emoțiile",
+    "ru": "Распознавать, называть и принимать чувства",
+    "uk": "Розпізнавати, називати й приймати почуття"
+   }
   }
  ]
 }
