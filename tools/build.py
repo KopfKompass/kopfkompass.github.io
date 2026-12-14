@@ -6,7 +6,7 @@ Aufruf:            python3 tools/build.py
 Erzeugt:           index.html, <sprache>/index.html, <sprache>/<slug>/index.html,
                    Vorschaubilder pdf/<slug>/<sprache>.jpg und QR-Codes qr/<sprache>/<slug>.svg/.png
 """
-import html, json, os, shutil, subprocess
+import html, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -250,7 +250,29 @@ def legal_page(slug, title, inner):
     write(f"{slug}/index.html", page("de", f'{title} – {D["brand"]}', body, 1))
 
 
+
+def type3_bereinigen():
+    """Chrome bettet variable Schriften als Type-3-Schriften ein; manche PDF-Programme
+    (z. B. Adobe Reader) zeigen dann Punkte statt Buchstaben. Hier werden alle PDFs
+    automatisch auf echte eingebettete Schriften (Type1C) umgestellt."""
+    try:
+        import pikepdf
+        from type3fix import fix
+    except ImportError:
+        print("WARNUNG: pikepdf/fonttools fehlen (pip install pikepdf fonttools) – Type-3-Prüfung übersprungen!")
+        return
+    import tempfile, shutil
+    for f in sorted((ROOT / "pdf").glob("*/*.pdf")):
+        with pikepdf.open(f) as p:
+            has = any(isinstance(o, pikepdf.Dictionary) and o.get("/Subtype") == "/Type3" for o in p.objects)
+        if has:
+            tmp = Path(tempfile.mktemp(suffix=".pdf"))
+            n = fix(str(f), str(tmp)); shutil.move(tmp, f)
+            print(f"Type-3 bereinigt: {f.relative_to(ROOT)} ({n} Schriften)")
+
 def main():
+    sys.path.insert(0, str(ROOT / "tools"))
+    type3_bereinigen()
     thumbnails()
     build_root()
     for l in LANGS:
