@@ -5,6 +5,8 @@ Aufruf: python3 type3fix.py in.pdf out.pdf
 """
 import sys, io
 import pikepdf
+import pathops
+from fontTools.pens.roundingPen import RoundingPen
 from pikepdf import Name, Dictionary, Array
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -18,7 +20,7 @@ def glyph_outline(stream, sx, sy, pen):
     for operands, op in pikepdf.parse_content_stream(stream):
         op = str(op)
         v = [float(x) for x in operands] if op in ('m', 'l', 'c', 'v', 'y', 're') else None
-        P = lambda x, y: (round(x * sx), round(y * sy))
+        P = lambda x, y: (x * sx, y * sy)
         if op == 'm':
             if opened: pen.closePath()
             cur = start = P(*v); pen.moveTo(cur); opened = True
@@ -86,7 +88,12 @@ def convert_font(pdf, f, idx):
         adv = round(w3 * abs(a) * upm)
         pen = T2CharStringPen(adv, None)
         if Name('/' + gname) in cp:
-            glyph_outline(cp[Name('/' + gname)], sx, sy, pen)
+            # Überlappende Konturen (typisch für variable Schriften) vereinigen:
+            # sonst zeigen Adobe & Co. bei kleiner Zoomstufe helle "Löcher" an den Überlappungen.
+            path = pathops.Path()
+            glyph_outline(cp[Name('/' + gname)], sx, sy, path.getPen())
+            path.simplify(fix_winding=True, keep_starting_points=False, clockwise=False)
+            path.draw(RoundingPen(pen))
         charstrings[new] = pen.getCharString()
         metrics[new] = (adv, 0)
     psname = 'KK%03dT3' % idx
@@ -127,12 +134,42 @@ def convert_font(pdf, f, idx):
     if tounicode is not None: f.ToUnicode = tounicode
 
 
+def fix_truetype_overlaps(pdf):
+    """Entfernt überlappende Konturen in eingebetteten TrueType-Schriften (FontFile2)."""
+    from fontTools.ttLib import TTFont
+    from fontTools.ttLib.removeOverlaps import removeOverlaps
+    done = {}
+    n = 0
+    for o in list(pdf.objects):
+        if not (isinstance(o, pikepdf.Dictionary) and o.get('/Type') == '/FontDescriptor' and '/FontFile2' in o):
+            continue
+        st = o.FontFile2
+        key = st.objgen
+        if key in done:
+            continue
+        data = st.read_bytes()
+        tt = TTFont(io.BytesIO(data))
+        if 'glyf' not in tt:
+            done[key] = 0; continue
+        before = io.BytesIO(); tt.save(before)
+        removeOverlaps(tt, removeHinting=True)
+        buf = io.BytesIO(); tt.save(buf)
+        new = buf.getvalue()
+        st.write(new)
+        for k in ('/Length1', '/Length2', '/Length3'):
+            if k in st: del st[k]
+        st.Length1 = len(new)
+        done[key] = 1; n += 1
+    return n
+
+
 def fix(inp, out):
     pdf = pikepdf.open(inp)
     n = 0
     for obj in list(pdf.objects):
         if isinstance(obj, pikepdf.Dictionary) and obj.get('/Type') == '/Font' and obj.get('/Subtype') == '/Type3':
             convert_font(pdf, obj, n); n += 1
+    fix_truetype_overlaps(pdf)
     pdf.save(out, compress_streams=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
     return n
 

@@ -252,23 +252,25 @@ def legal_page(slug, title, inner):
 
 
 def type3_bereinigen():
-    """Chrome bettet variable Schriften als Type-3-Schriften ein; manche PDF-Programme
-    (z. B. Adobe Reader) zeigen dann Punkte statt Buchstaben. Hier werden alle PDFs
-    automatisch auf echte eingebettete Schriften (Type1C) umgestellt."""
+    """Chrome bettet variable Schriften als Type-3-Schriften ein; Adobe Reader u. a. zeigen dann
+    Punkte statt Buchstaben bzw. helle Löcher an überlappenden Konturen. Hier wird jede PDF in pdf/
+    geprüft und bei Bedarf bereinigt (echte Schriften, Überlappungen entfernt). Danach Pflichtprüfung."""
     try:
-        import pikepdf
         from type3fix import fix
+        from pdf_schriften_pruefen import check
     except ImportError:
-        print("WARNUNG: pikepdf/fonttools fehlen (pip install pikepdf fonttools) – Type-3-Prüfung übersprungen!")
-        return
-    import tempfile, shutil
+        sys.exit("FEHLER: pip install pikepdf fonttools skia-pathops – ohne Schriftprüfung wird nicht gebaut.")
+    import tempfile
     for f in sorted((ROOT / "pdf").glob("*/*.pdf")):
-        with pikepdf.open(f) as p:
-            has = any(isinstance(o, pikepdf.Dictionary) and o.get("/Subtype") == "/Type3" for o in p.objects)
-        if has:
+        _, _, errs = check(str(f))
+        if errs:
             tmp = Path(tempfile.mktemp(suffix=".pdf"))
-            n = fix(str(f), str(tmp)); shutil.move(tmp, f)
-            print(f"Type-3 bereinigt: {f.relative_to(ROOT)} ({n} Schriften)")
+            fix(str(f), str(tmp)); shutil.move(tmp, f)
+            _, _, errs = check(str(f))
+            print(f"Schriften bereinigt: {f.relative_to(ROOT)}")
+            if errs:
+                sys.exit(f"FEHLER: {f} hat weiter Schriftprobleme: {errs[:3]}")
+
 
 def main():
     sys.path.insert(0, str(ROOT / "tools"))
