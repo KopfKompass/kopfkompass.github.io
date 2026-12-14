@@ -220,6 +220,9 @@ def build_pro():
         f'<label class="opt"><input type="checkbox" name="l" value="{l["code"]}" checked>'
         f'<span lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</span></label>'
         for l in LANGS if l["code"] in have_l)
+    qrlinks = "".join(
+        f'<a class="chip" href="../pdf/qr-uebersicht/{l["code"]}.pdf" lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</a>'
+        for l in LANGS if (ROOT / "pdf" / "qr-uebersicht" / f'{l["code"]}.pdf').exists())
     body = f"""<h1>Für Behandelnde</h1>
 <p class="lead">Alle Infoblätter gebündelt als ZIP – zum Ausdrucken, für die Gruppe oder fürs Klinik-Laufwerk. Kostenlos, ohne Anmeldung.</p>
 <div class="chips" style="margin-bottom:8px">
@@ -234,6 +237,9 @@ def build_pro():
 <button class="btn primary" type="button" id="zipbtn">{svg(UI_ICONS["download"])}<span>ZIP herunterladen</span></button>
 <p class="note" id="sum" style="margin:0;text-align:center"></p>
 </div>
+<h2>QR-Übersicht zum Ausdrucken</h2>
+<p>Ein A4-Blatt mit den QR-Codes aller Ratgeber – z.&nbsp;B. für das Wartezimmer oder als Beilage. Je Sprache ein Blatt:</p>
+<div class="chips">{qrlinks}</div>
 <h2>Link für Patient:innen</h2>
 <p>Alle Blätter in allen Sprachen: <a href="../"><b>kopfkompass.github.io</b></a> – jedes Blatt hat auf Seite 1 einen QR-Code zur Online-Fassung.</p>
 <p class="note">Die Übersetzungen wurden sorgfältig erstellt, aber nicht in jedem Fall muttersprachlich geprüft. Die Blätter ersetzen keine Behandlung.</p>"""
