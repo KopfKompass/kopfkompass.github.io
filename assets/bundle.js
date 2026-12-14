@@ -30,7 +30,9 @@
     var sel = selection();
     if (!sel.length) return;
     var withQr = document.getElementById('qr').checked;
-    var out = {}, done = 0, total = sel.length * (withQr ? 2 : 1);
+    var langs = [];
+    sel.forEach(function (f) { if (langs.indexOf(f.l) < 0) langs.push(f.l); });
+    var out = {}, done = 0, total = sel.length + (withQr ? langs.length : 0);
     btn.setAttribute('aria-disabled', 'true');
     try {
       for (var k = 0; k < sel.length; k++) {
@@ -39,10 +41,13 @@
         var r = await fetch('../' + f.path);
         if (!r.ok) throw new Error(f.path);
         out[f.name] = [new Uint8Array(await r.arrayBuffer()), { level: 0 }];
-        if (withQr) {
+      }
+      if (withQr) {
+        for (var j = 0; j < langs.length; j++) {
+          var l = langs[j];
           label.textContent = 'Lade ' + (++done) + ' / ' + total + ' …';
-          var q = await fetch('../qr/' + f.l + '/' + f.s + '.png');
-          if (q.ok) out['KopfKompass/QR-Codes/' + f.s + '_' + f.l + '.png'] = [new Uint8Array(await q.arrayBuffer()), { level: 0 }];
+          var q = await fetch('../pdf/qr-uebersicht/' + l + '.pdf');
+          if (q.ok) out['KopfKompass/QR-Uebersicht/KopfKompass_QR-Uebersicht_' + ((window.KK_LANGFILE || {})[l] || l) + '.pdf'] = [new Uint8Array(await q.arrayBuffer()), { level: 0 }];
         }
       }
       label.textContent = 'Packe ZIP …';

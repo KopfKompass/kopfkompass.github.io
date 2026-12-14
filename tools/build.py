@@ -232,7 +232,7 @@ def build_pro():
 </div>
 <h2>Blätter</h2><div class="opts">{sheets}</div>
 <h2>Sprachen</h2><div class="opts">{langs}</div>
-<h2>Extras</h2><div class="opts one"><label class="opt"><input type="checkbox" id="qr"><span>QR-Codes als Bilder (PNG) beilegen</span></label></div>
+<h2>Extras</h2><div class="opts one"><label class="opt"><input type="checkbox" id="qr" checked><span>QR-Übersicht (A4-Blatt mit allen QR-Codes) je gewählter Sprache beilegen</span></label></div>
 <div class="actions" style="margin-top:22px">
 <button class="btn primary" type="button" id="zipbtn">{svg(UI_ICONS["download"])}<span>ZIP herunterladen</span></button>
 <p class="note" id="sum" style="margin:0;text-align:center"></p>
@@ -245,7 +245,7 @@ def build_pro():
 <p class="note">Die Übersetzungen wurden sorgfältig erstellt, aber nicht in jedem Fall muttersprachlich geprüft. Die Blätter ersetzen keine Behandlung.</p>"""
     data = json.dumps(files, ensure_ascii=False)
     extra = f"""<script src="../assets/fflate.min.js"></script>
-<script>window.KK_FILES={data};</script>
+<script>window.KK_FILES={data};window.KK_LANGFILE={json.dumps({l["code"]: l["file"] for l in LANGS})};</script>
 <script src="../assets/bundle.js" defer></script>"""
     write("fachleute/index.html", page("de", f'Für Behandelnde – {D["brand"]}', body, 1,
           "Alle Infoblätter von KopfKompass gebündelt als ZIP herunterladen.", extra))
