@@ -130,6 +130,9 @@ def build_lang(lang):
     write(f"{lang}/index.html", page(lang, f'{D["brand"]} – {ui["title"]}', body, 1))
 
 
+QUELLEN = json.loads((ROOT / 'data' / 'quellen.json').read_text(encoding='utf-8')) if (ROOT / 'data' / 'quellen.json').exists() else {}
+
+
 def build_sheet(s, lang):
     ui = UI[lang]
     slug = s["slug"]
@@ -160,7 +163,9 @@ def build_sheet(s, lang):
             f'<div style="--c:{s["color"]}">{preview}{actions}</div>'
             f'<h2>{e(ui["other_lang"])}</h2><div class="chips">{chips}</div>'
             f'<h2>{e(ui["more"])}</h2><div class="grid">{others}</div>'
-            f'<p class="note">{e(ui["note"])}</p>')
+            + (f'<details class="sources"><summary>{e(ui["sources"])}</summary><ol dir="ltr">'
+               + "".join(f'<li>{e(r)}</li>' for r in QUELLEN.get(slug, [])) + '</ol></details>' if QUELLEN.get(slug) else '')
+            + f'<p class="note">{e(ui["note"])}</p>')
     write(f"{lang}/{slug}/index.html", page(lang, f'{title} – {D["brand"]}', body, 2, s["desc"][lang]))
 
 

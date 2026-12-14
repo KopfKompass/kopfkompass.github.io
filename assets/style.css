@@ -87,3 +87,5 @@ footer nav{flex-wrap:wrap}
 .prolink b{display:block;font:700 1.02rem/1.2 var(--head)}
 .prolink small{display:block;color:var(--muted);font-size:.92rem}
 .prolink:hover{border-style:solid;border-color:var(--ink)}
+
+.sources{margin-top:28px;border-top:1px solid var(--line,#ddd);padding-top:14px}.sources summary{cursor:pointer;font-weight:700}.sources ol{margin:12px 0 0;padding-left:2.2em;font-size:.86rem;line-height:1.5;color:var(--muted)}.sources li{margin:0 0 6px;overflow-wrap:anywhere}

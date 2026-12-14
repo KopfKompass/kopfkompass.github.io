@@ -75,7 +75,8 @@
    "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung",
    "imprint": "Impressum",
    "privacy": "Datenschutz",
-   "pro": "Für Behandelnde"
+   "pro": "Für Behandelnde",
+   "sources": "Wissenschaftliche Quellen"
   },
   "en": {
    "choose": "Choose your language",
@@ -94,7 +95,8 @@
    "free": "Free · No sign-up · No ads",
    "imprint": "Legal notice",
    "privacy": "Privacy",
-   "pro": "For professionals"
+   "pro": "For professionals",
+   "sources": "Scientific sources"
   },
   "pl": {
    "choose": "Wybierz język",
@@ -113,7 +115,8 @@
    "free": "Bezpłatnie · Bez rejestracji · Bez reklam",
    "imprint": "Nota prawna",
    "privacy": "Prywatność",
-   "pro": "Dla specjalistów"
+   "pro": "Dla specjalistów",
+   "sources": "Źródła naukowe"
   },
   "es": {
    "choose": "Elige tu idioma",
@@ -132,7 +135,8 @@
    "free": "Gratis · Sin registro · Sin anuncios",
    "imprint": "Aviso legal",
    "privacy": "Privacidad",
-   "pro": "Para profesionales"
+   "pro": "Para profesionales",
+   "sources": "Fuentes científicas"
   },
   "tr": {
    "choose": "Dilinizi seçin",
@@ -151,7 +155,8 @@
    "free": "Ücretsiz · Kayıt yok · Reklam yok",
    "imprint": "Künye",
    "privacy": "Gizlilik",
-   "pro": "Uzmanlar için"
+   "pro": "Uzmanlar için",
+   "sources": "Bilimsel kaynaklar"
   },
   "ar": {
    "choose": "اختر لغتك",
@@ -170,7 +175,8 @@
    "free": "مجاني · بدون تسجيل · بدون إعلانات",
    "imprint": "بيانات الناشر",
    "privacy": "الخصوصية",
-   "pro": "للمختصين"
+   "pro": "للمختصين",
+   "sources": "المصادر العلمية"
   },
   "ro": {
    "choose": "Alegeți limba",
@@ -189,7 +195,8 @@
    "free": "Gratuit · Fără înregistrare · Fără reclame",
    "imprint": "Mențiuni legale",
    "privacy": "Confidențialitate",
-   "pro": "Pentru specialiști"
+   "pro": "Pentru specialiști",
+   "sources": "Surse științifice"
   },
   "ru": {
    "choose": "Выберите язык",
@@ -208,7 +215,8 @@
    "free": "Бесплатно · Без регистрации · Без рекламы",
    "imprint": "Выходные данные",
    "privacy": "Конфиденциальность",
-   "pro": "Для специалистов"
+   "pro": "Для специалистов",
+   "sources": "Научные источники"
   },
   "uk": {
    "choose": "Оберіть мову",
@@ -227,7 +235,8 @@
    "free": "Безкоштовно · Без реєстрації · Без реклами",
    "imprint": "Вихідні дані",
    "privacy": "Конфіденційність",
-   "pro": "Для фахівців"
+   "pro": "Для фахівців",
+   "sources": "Наукові джерела"
   }
  },
  "sheets": [
