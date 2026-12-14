@@ -18,47 +18,47 @@ SHEETS = D["sheets"]
 SITE = "kopfkompass.github.io"
 
 T = {
- "de": dict(kicker="KOPFKOMPASS · QR-CODES", h1="Alle Ratgeber zum Scannen",
+ "de": dict(mark="Ratgeber", kicker="KOPFKOMPASS · QR-CODES", h1="Alle Ratgeber zum Scannen",
    intro="Handy-Kamera auf einen Code richten – das Blatt öffnet sich. Lesen, drucken, teilen. Kostenlos und ohne Anmeldung.",
    label="QR-Code zum Ratgeber", lh="Auch in anderen Sprachen",
    lt="Alle Blätter gibt es in 9 Sprachen. Auf der Website oben die Sprache auswählen:",
    foot="Die Blätter ersetzen keine Behandlung. Bei Fragen: Ihr Behandlungsteam."),
- "en": dict(kicker="KOPFKOMPASS · QR CODES", h1="All guides – just scan",
+ "en": dict(mark="guides", kicker="KOPFKOMPASS · QR CODES", h1="All guides – just scan",
    intro="Point your phone camera at a code and the sheet opens. Read, print, share. Free, no sign-up.",
    label="QR code for the guide", lh="Also in other languages",
    lt="All sheets are available in 9 languages. Choose your language at the top of the website:",
    foot="These sheets do not replace treatment. Questions? Ask your care team."),
- "pl": dict(kicker="KOPFKOMPASS · KODY QR", h1="Wszystkie poradniki – zeskanuj",
+ "pl": dict(mark="poradniki", kicker="KOPFKOMPASS · KODY QR", h1="Wszystkie poradniki – zeskanuj",
    intro="Skieruj aparat telefonu na kod – otworzy się karta. Czytaj, drukuj, udostępniaj. Bezpłatnie, bez logowania.",
    label="Kod QR do poradnika", lh="Także w innych językach",
    lt="Wszystkie karty są dostępne w 9 językach. Wybierz język u góry strony:",
    foot="Karty nie zastępują leczenia. Pytania? Zapytaj swój zespół terapeutyczny."),
- "es": dict(kicker="KOPFKOMPASS · CÓDIGOS QR", h1="Todas las guías – solo escanear",
+ "es": dict(mark="guías", kicker="KOPFKOMPASS · CÓDIGOS QR", h1="Todas las guías – solo escanear",
    intro="Apunte la cámara del móvil a un código y se abre la hoja. Leer, imprimir, compartir. Gratis y sin registro.",
    label="Código QR de la guía", lh="También en otros idiomas",
    lt="Todas las hojas están disponibles en 9 idiomas. Elija el idioma arriba en la web:",
    foot="Estas hojas no sustituyen el tratamiento. ¿Preguntas? Consulte a su equipo de tratamiento."),
- "tr": dict(kicker="KOPFKOMPASS · QR KODLAR", h1="Tüm rehberler – sadece tarayın",
+ "tr": dict(mark="rehberler", kicker="KOPFKOMPASS · QR KODLAR", h1="Tüm rehberler – sadece tarayın",
    intro="Telefon kameranızı bir koda tutun, sayfa açılır. Okuyun, yazdırın, paylaşın. Ücretsiz, kayıt gerekmez.",
    label="Rehber için QR kod", lh="Başka dillerde de",
    lt="Tüm sayfalar 9 dilde mevcuttur. Web sitesinin üst kısmından dilinizi seçin:",
    foot="Bu sayfalar tedavinin yerini tutmaz. Sorularınız için tedavi ekibinize danışın."),
- "ar": dict(kicker="KOPFKOMPASS · رموز QR", h1="كل الأدلة – امسح الرمز فقط",
+ "ar": dict(mark="الأدلة", kicker="KOPFKOMPASS · رموز QR", h1="كل الأدلة – امسح الرمز فقط",
    intro="وجّه كاميرا هاتفك نحو الرمز فتُفتح الورقة. اقرأ واطبع وشارك. مجانًا ودون تسجيل.",
    label="رمز QR للدليل", lh="متوفر بلغات أخرى أيضًا",
    lt="كل الأوراق متوفرة بـ 9 لغات. اختر لغتك في أعلى الموقع:",
    foot="هذه الأوراق لا تُغني عن العلاج. للأسئلة: اسأل فريق العلاج."),
- "ro": dict(kicker="KOPFKOMPASS · CODURI QR", h1="Toate ghidurile – doar scanați",
+ "ro": dict(mark="ghidurile", kicker="KOPFKOMPASS · CODURI QR", h1="Toate ghidurile – doar scanați",
    intro="Îndreptați camera telefonului spre un cod și se deschide fișa. Citiți, tipăriți, distribuiți. Gratuit, fără înregistrare.",
    label="Cod QR pentru ghid", lh="Și în alte limbi",
    lt="Toate fișele sunt disponibile în 9 limbi. Alegeți limba în partea de sus a site-ului:",
    foot="Fișele nu înlocuiesc tratamentul. Întrebări? Adresați-vă echipei de tratament."),
- "ru": dict(kicker="KOPFKOMPASS · QR-КОДЫ", h1="Все памятки – просто отсканируйте",
+ "ru": dict(mark="памятки", kicker="KOPFKOMPASS · QR-КОДЫ", h1="Все памятки – просто отсканируйте",
    intro="Наведите камеру телефона на код – откроется памятка. Читать, распечатать, поделиться. Бесплатно, без регистрации.",
    label="QR-код к памятке", lh="Есть и на других языках",
    lt="Все памятки доступны на 9 языках. Выберите язык вверху сайта:",
    foot="Памятки не заменяют лечение. Вопросы? Обратитесь к лечащей команде."),
- "uk": dict(kicker="KOPFKOMPASS · QR-КОДИ", h1="Усі пам’ятки – просто відскануйте",
+ "uk": dict(mark="пам’ятки", kicker="KOPFKOMPASS · QR-КОДИ", h1="Усі пам’ятки – просто відскануйте",
    intro="Наведіть камеру телефона на код – відкриється пам’ятка. Читати, друкувати, ділитися. Безкоштовно, без реєстрації.",
    label="QR-код до пам’ятки", lh="Є й іншими мовами",
    lt="Усі пам’ятки доступні 9 мовами. Оберіть мову вгорі сайту:",
@@ -105,60 +105,61 @@ def page(lang):
     t = T[lang]
     e = html.escape
     cards = []
-    for i, s in enumerate(SHEETS, 1):
+    rots = [-1.6, 1.3, 1.0, -1.2, 1.5, -0.9, -1.3, 1.1]
+    for i, s in enumerate(SHEETS):
         url = f"https://{SITE}/{lang}/{s['slug']}/"
-        icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[s['icon']] + '</svg>'
-        cards.append(f'''<div class="cell" style="--c:{s['color']}">
-  <div class="txt">
-    <div class="top"><span class="num">{i:02d}</span><span class="ic">{icon}</span></div>
-    <div class="ttl">{e(tval(s['title'], lang))}</div>
-    <div class="desc">{e(tval(s['desc'], lang))}</div>
-    <div class="url" dir="ltr">{SITE}/{lang}/{s['slug']}</div>
-  </div>
-  <div class="qr">{qr_svg(url)}</div></div>''')
-    names = " <span class=\"sep\">/</span> ".join(f'<b>{e(l["name"])}</b>' if l["code"] == lang else e(l["name"]) for l in LANGS)
+        icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[s['icon']] + '</svg>'
+        title = e(tval(s['title'], lang))
+        cards.append(f'''<div class="c" style="--c:{s['color']}">
+  <div class="st" style="transform:rotate({rots[i]}deg)"><div class="sti"><div class="qr">{qr_svg(url)}</div><div class="lb">{title}</div></div></div>
+  <div class="tx"><div class="pm">{icon}</div><div class="ttl">{title}</div><div class="ds">{e(tval(s['desc'], lang))}</div>
+  <div class="url" dir="ltr">{SITE}/{lang}/{s['slug']}</div></div></div>''')
+    names = " · ".join(f'<b>{e(l["name"])}</b>' if l["code"] == lang else e(l["name"]) for l in LANGS)
     rtl = L["dir"] == "rtl"
-    side = "right" if rtl else "left"
+    h1 = e(t['h1']).replace(e(t['mark']), f'<em>{e(t["mark"])}</em>', 1)
     return f'''<!DOCTYPE html><html lang="{lang}" dir="{L['dir']}"><head><meta charset="utf-8"><style>
 {font_css()}
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{width:210mm;height:297mm}}
-body{{font-family:"Atkinson Hyperlegible","PT Sans","IBM Plex Sans Arabic",sans-serif;color:#1D1B2F;background:#fff;
- padding:14mm 15mm 10mm;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.disp{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif}}
-header{{flex:none;display:grid;grid-template-columns:1.25fr 1fr;gap:8mm;align-items:end;padding-bottom:5mm;border-bottom:2.2px solid #1D1B2F}}
-.brand{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:700;font-size:9.5pt;letter-spacing:{'0' if rtl else '.4px'};color:#4A4760;margin-bottom:3mm;display:flex;align-items:center;gap:2mm}}
-.brand i{{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;background:#1D1B2F}}
-h1{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:27pt;line-height:1.02;letter-spacing:{'0' if rtl else '-.4px'}}}
-.intro{{font-size:10.5pt;line-height:1.45;color:#3A3750}}
-.grid{{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}}
-.cell{{display:flex;align-items:center;gap:5mm;padding:4mm 0;border-bottom:1px solid #d9d4cb}}
-.cell:nth-child(odd){{padding-{'left' if rtl else 'right'}:6mm;border-{'left' if rtl else 'right'}:1px solid #d9d4cb}}
-.cell:nth-child(even){{padding-{side}:6mm}}
-.cell:nth-last-child(-n+2){{border-bottom:none}}
-.txt{{flex:1;min-width:0;display:flex;flex-direction:column}}
-.top{{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.2mm}}
-.num{{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:10pt;color:var(--c);letter-spacing:.5px}}
-.ic{{width:6mm;height:6mm;color:var(--c)}} .ic svg{{width:100%;height:100%;display:block}}
-.ttl{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:17pt;line-height:1.05;margin-bottom:1.6mm}}
-.desc{{font-size:9.5pt;line-height:1.35;color:#3A3750}}
-.url{{font-size:7.3pt;color:#6b6879;margin-top:2.2mm;{'text-align:right;' if rtl else ''}}}
-.qr{{flex:none;width:31mm;height:31mm}}
-.qr svg{{width:100%;height:100%;display:block}}
-.langs{{flex:none;display:flex;align-items:center;gap:7mm;padding-top:5mm;border-top:2.2px solid #1D1B2F}}
-.langs .t{{flex:1}}
-.lh{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:12.5pt;margin-bottom:1.2mm}}
-.langs p{{font-size:9.5pt;line-height:1.45;color:#3A3750}}
-.langs .n{{margin-top:2mm;font-size:9.5pt;color:#1D1B2F}} .sep{{color:#b9b4c4;padding:0 .6mm}}
-.langs .qr{{width:22mm;height:22mm}}
-.home{{font-size:8pt;color:#6b6879;margin-top:1.5mm;text-align:center}}
-.foot{{flex:none;display:flex;justify-content:space-between;gap:6mm;font-size:7.5pt;color:#6b6879;margin-top:5mm}}
+html,body{{width:210mm;height:297mm;background:#fff}}
+/* weißer Seitengrund + 12 mm Sicherheitsabstand: Bürodrucker lassen ohnehin einen Rand, so entstehen keine "abgeschnittenen" Ränder */
+body{{font-family:"Atkinson Hyperlegible","PT Sans","IBM Plex Sans Arabic",sans-serif;color:#1D1B2F;
+ padding:12mm 12mm 11mm;display:flex;flex-direction:column;gap:5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.D{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif}}
+header{{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}}
+.k{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:9.5pt;letter-spacing:{'0' if rtl else '1.8px'};color:#CC4A2E;text-transform:uppercase}}
+h1{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:{'25pt' if rtl else '29pt'};line-height:1.05;letter-spacing:{'0' if rtl else '-.6px'};margin-top:2mm;max-width:{'130mm' if rtl else '118mm'}}}
+h1 em{{font-style:normal;position:relative;z-index:0;white-space:nowrap}}
+h1 em:after{{content:"";position:absolute;left:-1mm;right:-1mm;bottom:.6mm;height:4.6mm;background:#F2B200;z-index:-1;border-radius:2mm 1mm 2.5mm 1mm;transform:rotate(-1.2deg)}}
+.in{{font-size:10pt;line-height:1.45;max-width:64mm;color:#3A3750}}
+.g{{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4mm}}
+.c{{position:relative;overflow:hidden;display:flex;align-items:center;gap:5mm;padding:4mm 5mm;
+ background:color-mix(in srgb,var(--c) 20%,#FBF6EE);border-radius:6mm 6mm 6mm 1.5mm}}
+.c:before{{content:"";position:absolute;width:32mm;height:32mm;border-radius:50%;background:color-mix(in srgb,var(--c) 28%,#FBF6EE);{'left' if rtl else 'right'}:-12mm;bottom:-16mm}}
+.st{{flex:none;width:35mm;padding:2.6mm;position:relative;filter:drop-shadow(0 .5mm .7mm rgba(40,25,10,.22))}}
+.st:before{{content:"";position:absolute;inset:0;background:#fff;
+ -webkit-mask:radial-gradient(circle,transparent .72mm,#000 .78mm) -1.2mm -1.2mm/2.4mm 2.4mm repeat,linear-gradient(#000,#000) 1.2mm 1.2mm/calc(100% - 2.4mm) calc(100% - 2.4mm) no-repeat}}
+.sti{{position:relative;border:1.3px solid var(--c);padding:1.8mm 1.8mm 1.2mm;background:#fff}}
+.qr svg{{width:100%;display:block}}
+.lb{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:{'7pt' if rtl else '6.2pt'};text-align:center;color:var(--c);letter-spacing:{'0' if rtl else '.8px'};text-transform:uppercase;margin-top:1mm;line-height:1.15;overflow-wrap:anywhere}}
+.tx{{flex:1;min-width:0;position:relative}}
+.pm{{width:9.5mm;height:9.5mm;border:1.3px dashed var(--c);border-radius:50%;color:var(--c);display:flex;align-items:center;justify-content:center;margin-bottom:2mm;background:color-mix(in srgb,#fff 55%,transparent)}}
+.pm svg{{width:5.2mm;height:5.2mm}}
+.ttl{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:17pt;line-height:1.02;margin-bottom:1.4mm;color:color-mix(in srgb,var(--c) 72%,#1D1B2F)}}
+.ds{{font-size:9.3pt;line-height:1.3;color:#2c2a3c}}
+.url{{font-size:7pt;color:color-mix(in srgb,var(--c) 45%,#4A4760);margin-top:1.8mm;{'text-align:right;' if rtl else ''}}}
+.ft{{flex:none;display:flex;align-items:center;gap:6mm;background:#1D1B2F;color:#FBF6EE;border-radius:6mm;padding:4mm 6mm}}
+.ft .t{{flex:1}} .lh{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:12.5pt}}
+.ft p{{font-size:9pt;line-height:1.45;opacity:.9;margin-top:1mm}} .ft .n{{margin-top:1.5mm}} .ft .n b{{color:#F2B200}}
+.ft .st{{width:24mm;padding:2mm;filter:none}} .ft .st:before{{-webkit-mask:radial-gradient(circle,transparent .6mm,#000 .66mm) -1mm -1mm/2mm 2mm repeat,linear-gradient(#000,#000) 1mm 1mm/calc(100% - 2mm) calc(100% - 2mm) no-repeat}}
+.ft .sti{{border-color:#F2B200;padding:1.4mm}}
+.ft .home{{font-size:8pt;font-weight:700;margin-top:1.5mm;color:#F2B200}}
+.foot{{flex:none;display:flex;justify-content:space-between;gap:6mm;font-size:7.3pt;color:#6b6879;margin-top:-1mm}}
 </style></head><body>
-<header><div><div class="brand"><i></i>KopfKompass</div><h1>{e(t['h1'])}</h1></div><p class="intro">{e(t['intro'])}</p></header>
-<div class="grid">{''.join(cards)}</div>
-<div class="langs"><div class="t"><div class="lh">{e(t['lh'])}</div><p>{e(t['lt'])}</p><p class="n">{names}</p></div>
- <div><div class="qr">{qr_svg(f"https://{SITE}/")}</div><div class="home" dir="ltr">{SITE}</div></div></div>
+<header><div><div class="k">{e(t['kicker'])}</div><h1>{h1}</h1></div><p class="in">{e(t['intro'])}</p></header>
+<div class="g">{''.join(cards)}</div>
+<div class="ft"><div class="t"><div class="lh">{e(t['lh'])}</div><p>{e(t['lt'])}</p><p class="n">{names}</p><p class="home" dir="ltr" style="{'text-align:right' if rtl else ''}">{SITE}</p></div>
+ <div class="st" style="transform:rotate({'-' if not rtl else ''}2deg)"><div class="sti"><div class="qr">{qr_svg(f"https://{SITE}/")}</div></div></div></div>
 <div class="foot"><span>{e(t['foot'])}</span><span dir="ltr">{SITE}</span></div>
 </body></html>'''
 
@@ -176,7 +177,13 @@ def main(langs):
             h = tmpdir / f"{lang}.html"; h.write_text(page(lang), encoding="utf-8")
             pg.goto(h.as_uri()); pg.wait_for_timeout(300)
             pg.evaluate("document.fonts.ready")
-            over = pg.evaluate("document.documentElement.scrollHeight > 1123+1 || [...document.querySelectorAll('.cell')].some(el=>el.scrollHeight>el.clientHeight+1 || el.getBoundingClientRect().bottom > document.querySelector('.langs').getBoundingClientRect().top) || [...document.querySelectorAll('.cell .txt')].some(el=>el.scrollHeight>el.clientHeight+1)")
+            over = pg.evaluate("""(()=>{const H=1123;const r=e=>e.getBoundingClientRect();
+                if(document.documentElement.scrollHeight>H+1) return true;
+                for(const c of document.querySelectorAll('.g .c')){const R=r(c);
+                  for(const k of c.querySelectorAll('.tx,.st')){const K=r(k); if(K.top<R.top-1||K.bottom>R.bottom+1||K.left<R.left-1||K.right>R.right+1) return true;}
+                  const tx=c.querySelector('.tx'); if(tx.scrollHeight>tx.clientHeight+1) return true;}
+                if(r(document.querySelector('.foot')).bottom>H-20) return true;
+                return false;})()""")
             raw = tmpdir / f"{lang}.raw.pdf"
             pg.pdf(path=str(raw), format="A4", print_background=True, prefer_css_page_size=True)
             pg.screenshot(path=str(tmpdir / f"{lang}.png"), full_page=True)
