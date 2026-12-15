@@ -14,7 +14,8 @@
   function mb(b) { return (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
   function update() {
     var sel = selection(), size = sel.reduce(function (a, f) { return a + f.size; }, 0);
-    sum.textContent = sel.length ? sel.length + ' Dateien · ca. ' + mb(size) : 'Bitte mindestens ein Blatt und eine Sprache wählen.';
+    sum.textContent = sel.length ? (sel.length === 1 ? '1 Datei' : sel.length + ' Dateien') + ' · ca. ' + mb(size) : 'Bitte mindestens ein Blatt und eine Sprache wählen.';
+    label.textContent = sel.length === 1 ? 'PDF herunterladen' : 'ZIP herunterladen';
     btn.setAttribute('aria-disabled', sel.length ? 'false' : 'true');
   }
   document.querySelectorAll('input[type=checkbox]').forEach(function (i) { i.addEventListener('change', update); });
@@ -29,40 +30,38 @@
   btn.addEventListener('click', async function () {
     var sel = selection();
     if (!sel.length) return;
-    var withQr = document.getElementById('qr').checked;
-    var langs = [];
-    sel.forEach(function (f) { if (langs.indexOf(f.l) < 0) langs.push(f.l); });
-    var out = {}, done = 0, total = sel.length + (withQr ? langs.length : 0);
     btn.setAttribute('aria-disabled', 'true');
     try {
-      for (var k = 0; k < sel.length; k++) {
-        var f = sel[k];
-        label.textContent = 'Lade ' + (++done) + ' / ' + total + ' …';
-        var r = await fetch('../' + f.path);
-        if (!r.ok) throw new Error(f.path);
-        out[f.name] = [new Uint8Array(await r.arrayBuffer()), { level: 0 }];
-      }
-      if (withQr) {
-        for (var j = 0; j < langs.length; j++) {
-          var l = langs[j];
+      // Nur eine Datei gewählt (z. B. nur die QR-Übersicht in einer Sprache): direkt als PDF laden
+      if (sel.length === 1) {
+        var a1 = document.createElement('a');
+        a1.href = '../' + sel[0].path;
+        a1.download = sel[0].name.split('/').pop();
+        document.body.appendChild(a1); a1.click(); a1.remove();
+        label.textContent = 'Fertig – PDF wird gespeichert';
+      } else {
+        var out = {}, done = 0, total = sel.length;
+        for (var k = 0; k < sel.length; k++) {
+          var f = sel[k];
           label.textContent = 'Lade ' + (++done) + ' / ' + total + ' …';
-          var q = await fetch('../pdf/qr-uebersicht/' + l + '.pdf');
-          if (q.ok) out['KopfKompass/QR-Uebersicht/KopfKompass_QR-Uebersicht_' + ((window.KK_LANGFILE || {})[l] || l) + '.pdf'] = [new Uint8Array(await q.arrayBuffer()), { level: 0 }];
+          var r = await fetch('../' + f.path);
+          if (!r.ok) throw new Error(f.path);
+          out[f.name] = [new Uint8Array(await r.arrayBuffer()), { level: 0 }];
         }
+        label.textContent = 'Packe ZIP …';
+        var zip = fflate.zipSync(out);
+        var blob = new Blob([zip], { type: 'application/zip' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'KopfKompass_Infoblaetter.zip';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        label.textContent = 'Fertig – ZIP wird gespeichert';
       }
-      label.textContent = 'Packe ZIP …';
-      var zip = fflate.zipSync(out);
-      var blob = new Blob([zip], { type: 'application/zip' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'KopfKompass_Infoblaetter.zip';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
-      label.textContent = 'Fertig – ZIP wird gespeichert';
     } catch (err) {
       label.textContent = 'Fehler beim Laden – bitte erneut versuchen';
     }
-    setTimeout(function () { label.textContent = 'ZIP herunterladen'; update(); }, 3000);
+    setTimeout(function () { update(); }, 3000);
   });
   update();
 })();

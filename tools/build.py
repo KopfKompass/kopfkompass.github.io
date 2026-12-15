@@ -202,6 +202,9 @@ def qrcodes():
             qr.make_image(fill_color="#1D1B2F", back_color="white").save(out / f'{s["slug"]}.png')
 
 
+QR_ICON = '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>'
+
+
 def build_pro():
     files = []
     for s in SHEETS:
@@ -211,11 +214,19 @@ def build_pro():
                 files.append({"s": s["slug"], "l": l["code"], "size": p.stat().st_size,
                               "path": f'pdf/{s["slug"]}/{l["code"]}.pdf',
                               "name": f'{D["brand"]}/{s["file"]}/{D["brand"]}_{s["file"]}_{l["file"]}.pdf'})
+    for l in LANGS:
+        p = ROOT / "pdf" / "qr-uebersicht" / f'{l["code"]}.pdf'
+        if p.exists():
+            files.append({"s": "qr-uebersicht", "l": l["code"], "size": p.stat().st_size,
+                          "path": f'pdf/qr-uebersicht/{l["code"]}.pdf',
+                          "name": f'{D["brand"]}/QR-Uebersicht/{D["brand"]}_QR-Uebersicht_{l["file"]}.pdf'})
     have_s = {f["s"] for f in files}; have_l = {f["l"] for f in files}
     sheets = "".join(
         f'<label class="opt" style="--c:{s["color"]}"><input type="checkbox" name="s" value="{s["slug"]}" checked>'
         f'<span class="ico">{svg(ICONS[s["icon"]])}</span><span>{e(s["title"]["de"])}</span></label>'
-        for s in SHEETS if s["slug"] in have_s)
+        for s in SHEETS if s["slug"] in have_s) + (
+        '<label class="opt" style="--c:#1D1B2F"><input type="checkbox" name="s" value="qr-uebersicht" checked>'
+        f'<span class="ico">{svg(QR_ICON)}</span><span>QR-Übersicht (A4)</span></label>' if "qr-uebersicht" in have_s else "")
     langs = "".join(
         f'<label class="opt"><input type="checkbox" name="l" value="{l["code"]}" checked>'
         f'<span lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</span></label>'
@@ -232,7 +243,6 @@ def build_pro():
 </div>
 <h2>Blätter</h2><div class="opts">{sheets}</div>
 <h2>Sprachen</h2><div class="opts">{langs}</div>
-<h2>Extras</h2><div class="opts one"><label class="opt"><input type="checkbox" id="qr" checked><span>QR-Übersicht (A4-Blatt mit allen QR-Codes) je gewählter Sprache beilegen</span></label></div>
 <div class="actions" style="margin-top:22px">
 <button class="btn primary" type="button" id="zipbtn">{svg(UI_ICONS["download"])}<span>ZIP herunterladen</span></button>
 <p class="note" id="sum" style="margin:0;text-align:center"></p>
