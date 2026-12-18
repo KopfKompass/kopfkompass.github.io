@@ -105,8 +105,10 @@ def page(lang):
     t = T[lang]
     e = html.escape
     cards = []
-    rots = [-1.6, 1.3, 1.0, -1.2, 1.5, -0.9, -1.3, 1.1]
-    for i, s in enumerate(SHEETS):
+    rots = [-1.6, 1.3, 1.0, -1.2, 1.5, -0.9, -1.3, 1.1, -1.0, 1.4, 0.9, -1.4]
+    # nur Blätter, die es in dieser Sprache schon als PDF gibt (sonst führt der Code auf „bald verfügbar“)
+    sheets = [s for s in SHEETS if (ROOT / "pdf" / s["slug"] / f"{lang}.pdf").exists()]
+    for i, s in enumerate(sheets):
         url = f"https://{SITE}/{lang}/{s['slug']}/"
         icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[s['icon']] + '</svg>'
         title = e(tval(s['title'], lang))
@@ -148,6 +150,13 @@ h1 em:after{{content:"";position:absolute;left:-1mm;right:-1mm;bottom:.6mm;heigh
 .ttl{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:17pt;line-height:1.02;margin-bottom:1.4mm;color:color-mix(in srgb,var(--c) 72%,#1D1B2F)}}
 .ds{{font-size:9.3pt;line-height:1.3;color:#2c2a3c}}
 .url{{font-size:7pt;color:color-mix(in srgb,var(--c) 45%,#4A4760);margin-top:1.8mm;{'text-align:right;' if rtl else ''}}}
+.g9{{grid-template-columns:1fr 1fr 1fr;gap:3.5mm}}
+.g9 .c{{flex-direction:column;justify-content:center;gap:2mm;padding:3mm 3mm 2.6mm;text-align:center}}
+.g9 .st{{width:29mm;padding:2.2mm}}
+.g9 .pm{{display:none}}
+.g9 .ttl{{font-size:13.5pt;margin-bottom:.8mm}}
+.g9 .ds{{font-size:8.3pt;line-height:1.25}}
+.g9 .url{{font-size:6.6pt;margin-top:1mm;text-align:center}}
 .ft{{flex:none;display:flex;align-items:center;gap:6mm;background:#1D1B2F;color:#FBF6EE;border-radius:6mm;padding:4mm 6mm}}
 .ft .t{{flex:1}} .lh{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:12.5pt}}
 .ft p{{font-size:9pt;line-height:1.45;opacity:.9;margin-top:1mm}} .ft .n{{margin-top:1.5mm}} .ft .n b{{color:#F2B200}}
@@ -157,7 +166,7 @@ h1 em:after{{content:"";position:absolute;left:-1mm;right:-1mm;bottom:.6mm;heigh
 .foot{{flex:none;display:flex;justify-content:space-between;gap:6mm;font-size:7.3pt;color:#6b6879;margin-top:-1mm}}
 </style></head><body>
 <header><div><div class="k">{e(t['kicker'])}</div><h1>{h1}</h1></div><p class="in">{e(t['intro'])}</p></header>
-<div class="g">{''.join(cards)}</div>
+<div class="g{' g9' if len(cards) > 8 else ''}">{''.join(cards)}</div>
 <div class="ft"><div class="t"><div class="lh">{e(t['lh'])}</div><p>{e(t['lt'])}</p><p class="n">{names}</p><p class="home" dir="ltr" style="{'text-align:right' if rtl else ''}">{SITE}</p></div>
  <div class="st" style="transform:rotate({'-' if not rtl else ''}2deg)"><div class="sti"><div class="qr">{qr_svg(f"https://{SITE}/")}</div></div></div></div>
 <div class="foot"><span>{e(t['foot'])}</span><span dir="ltr">{SITE}</span></div>

@@ -27,6 +27,7 @@ ICONS = {
     "bell": '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3 8.5a9 9 0 0 1 2.5-4.5M21 8.5A9 9 0 0 0 18.5 4"/>',
     "pulse": '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
     "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-1.9-.4-1 .2-2.1 1.3-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+    "gauge": '<path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16.5" r="1.6"/><path d="M7.5 9.5l1 1M12 6v1.4M16.5 9.5l-1 1"/>',
     "breath": '<circle cx="12" cy="12" r="2.5"/><path d="M12 4a8 8 0 1 1-8 8"/><path d="M4 8.5V12h3.5"/>',
 }
 UI_ICONS = {

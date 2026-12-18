@@ -463,6 +463,34 @@
     "ru": "Распознавать, называть и принимать чувства",
     "uk": "Розпізнавати, називати й приймати почуття"
    }
+  },
+  {
+   "slug": "stress",
+   "file": "Stress",
+   "color": "#3F7A4A",
+   "icon": "gauge",
+   "title": {
+    "de": "Stress",
+    "en": "Stress",
+    "pl": "Stres",
+    "es": "Estrés",
+    "tr": "Stres",
+    "ar": "التوتر",
+    "ro": "Stres",
+    "ru": "Стресс",
+    "uk": "Стрес"
+   },
+   "desc": {
+    "de": "Stress verstehen und auf die Bremse treten",
+    "en": "Understand stress and hit the brakes",
+    "pl": "Zrozumieć stres i nacisnąć hamulec",
+    "es": "Entender el estrés y pisar el freno",
+    "tr": "Stresi anlamak ve frene basmak",
+    "ar": "فهم التوتر والضغط على المكابح",
+    "ro": "Înțelegeți stresul și apăsați frâna",
+    "ru": "Понять стресс и нажать на тормоз",
+    "uk": "Зрозуміти стрес і натиснути на гальмо"
+   }
   }
  ]
 }
