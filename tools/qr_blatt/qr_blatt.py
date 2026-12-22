@@ -161,6 +161,7 @@ h1 em:after{{content:"";position:absolute;left:-1mm;right:-1mm;bottom:.6mm;heigh
 .g10 .c{{padding:2.4mm 4mm;gap:4mm}}
 .g10 .st{{width:29mm;padding:2.2mm}}
 .g10 .pm{{display:none}}
+.g10 .lb{{font-size:{'6.4pt' if rtl else '5.2pt'};letter-spacing:{'0' if rtl else '.3px'}}}
 .g10 .ttl{{font-size:15pt;margin-bottom:1mm}}
 .g10 .ds{{font-size:8.8pt;line-height:1.25}}
 .g10 .url{{margin-top:1.2mm}}
