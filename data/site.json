@@ -491,6 +491,34 @@
     "ru": "Понять стресс и нажать на тормоз",
     "uk": "Зрозуміти стрес і натиснути на гальмо"
    }
+  },
+  {
+   "slug": "werte",
+   "file": "Werte",
+   "color": "#A9700F",
+   "icon": "sprout",
+   "title": {
+    "de": "Werte",
+    "en": "Values",
+    "pl": "Wartości",
+    "es": "Valores",
+    "tr": "Değerler",
+    "ar": "القيم",
+    "ro": "Valori",
+    "ru": "Ценности",
+    "uk": "Цінності"
+   },
+   "desc": {
+    "de": "Herausfinden, was mir wichtig ist, und einen kleinen Schritt planen",
+    "en": "Find out what matters to me and plan one small step",
+    "pl": "Odkryć, co jest dla mnie ważne, i zaplanować mały krok",
+    "es": "Descubrir qué es importante para mí y planear un pequeño paso",
+    "tr": "Benim için neyin önemli olduğunu bulmak ve küçük bir adım planlamak",
+    "ar": "أكتشف ما هو مهم لي وأخطط لخطوة صغيرة",
+    "ro": "Să aflu ce este important pentru mine și să planific un pas mic",
+    "ru": "Понять, что для меня важно, и наметить маленький шаг",
+    "uk": "Зрозуміти, що для мене важливо, і запланувати маленький крок"
+   }
   }
  ]
 }

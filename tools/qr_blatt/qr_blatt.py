@@ -4,7 +4,7 @@ Aufruf (im Website-Repo):  python3 tools/qr_blatt/qr_blatt.py [sprachen…]
 Ergebnis: pdf/qr-uebersicht/<sprache>.pdf  (danach tools/build.py laufen lassen)
 Benötigt: pip install playwright qrcode pikepdf fonttools skia-pathops && python3 -m playwright install chromium
 """
-import base64, html, io, json, sys
+import base64, html, io, json, os, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -157,6 +157,13 @@ h1 em:after{{content:"";position:absolute;left:-1mm;right:-1mm;bottom:.6mm;heigh
 .g9 .ttl{{font-size:13.5pt;margin-bottom:.8mm}}
 .g9 .ds{{font-size:8.3pt;line-height:1.25}}
 .g9 .url{{font-size:6.6pt;margin-top:1mm;text-align:center}}
+.g10{{gap:3mm 3.5mm}}
+.g10 .c{{padding:2.4mm 4mm;gap:4mm}}
+.g10 .st{{width:29mm;padding:2.2mm}}
+.g10 .pm{{display:none}}
+.g10 .ttl{{font-size:15pt;margin-bottom:1mm}}
+.g10 .ds{{font-size:8.8pt;line-height:1.25}}
+.g10 .url{{margin-top:1.2mm}}
 .ft{{flex:none;display:flex;align-items:center;gap:6mm;background:#1D1B2F;color:#FBF6EE;border-radius:6mm;padding:4mm 6mm}}
 .ft .t{{flex:1}} .lh{{font-family:"Bricolage Grotesque","Rubik","Cairo",sans-serif;font-weight:800;font-size:12.5pt}}
 .ft p{{font-size:9pt;line-height:1.45;opacity:.9;margin-top:1mm}} .ft .n{{margin-top:1.5mm}} .ft .n b{{color:#F2B200}}
@@ -166,7 +173,7 @@ h1 em:after{{content:"";position:absolute;left:-1mm;right:-1mm;bottom:.6mm;heigh
 .foot{{flex:none;display:flex;justify-content:space-between;gap:6mm;font-size:7.3pt;color:#6b6879;margin-top:-1mm}}
 </style></head><body>
 <header><div><div class="k">{e(t['kicker'])}</div><h1>{h1}</h1></div><p class="in">{e(t['intro'])}</p></header>
-<div class="g{' g9' if len(cards) > 8 else ''}">{''.join(cards)}</div>
+<div class="g{' g10' if len(cards) == 10 else ' g9' if len(cards) > 8 else ''}">{''.join(cards)}</div>
 <div class="ft"><div class="t"><div class="lh">{e(t['lh'])}</div><p>{e(t['lt'])}</p><p class="n">{names}</p><p class="home" dir="ltr" style="{'text-align:right' if rtl else ''}">{SITE}</p></div>
  <div class="st" style="transform:rotate({'-' if not rtl else ''}2deg)"><div class="sti"><div class="qr">{qr_svg(f"https://{SITE}/")}</div></div></div></div>
 <div class="foot"><span>{e(t['foot'])}</span><span dir="ltr">{SITE}</span></div>
@@ -180,7 +187,7 @@ def main(langs):
     out = ROOT / "pdf" / "qr-uebersicht"; out.mkdir(parents=True, exist_ok=True)
     tmpdir = HERE / "build"; tmpdir.mkdir(exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(**({"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {}))
         pg = b.new_page(viewport={"width": 794, "height": 1123})
         for lang in langs:
             h = tmpdir / f"{lang}.html"; h.write_text(page(lang), encoding="utf-8")
