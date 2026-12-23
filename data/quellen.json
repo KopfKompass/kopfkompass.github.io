@@ -50,29 +50,23 @@
   "Bowen, S. & Marlatt, A. (2009). Surfing the urge: Brief mindfulness-based intervention for college student smokers. Psychology of Addictive Behaviors, 23(4), 666–671."
  ],
  "angst": [
-  "Bandelow, B. et al. (2021). S3-Leitlinie Behandlung von Angststörungen, Version 2. AWMF-Register-Nr. 051-028.",
-  "Nesse, R. M. (2005). Natural selection and the regulation of defenses: A signal detection analysis of the smoke detector principle. Evolution and Human Behavior, 26(1), 88–105.",
-  "Lang, P. J. (1968). Fear reduction and fear behavior: Problems in treating a construct. In J. M. Shlien (Ed.), Research in Psychotherapy (Vol. 3, pp. 90–102). American Psychological Association.",
-  "Cannon, W. B. (1915). Bodily Changes in Pain, Hunger, Fear and Rage. Appleton.",
-  "Margraf, J. & Schneider, S. (1990). Panik: Angstanfälle und ihre Behandlung (2nd ed.). Springer.",
-  "Clark, D. M. (1986). A cognitive approach to panic. Behaviour Research and Therapy, 24(4), 461–470.",
   "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders, 5th ed., Text Revision (DSM-5-TR).",
-  "Salkovskis, P. M. (1991). The importance of behaviour in the maintenance of anxiety and panic: A cognitive account. Behavioural Psychotherapy, 19(1), 6–19.",
-  "Blakey, S. M. & Abramowitz, J. S. (2016). The effects of safety behaviors during exposure therapy for anxiety: Critical analysis from an inhibitory learning perspective. Clinical Psychology Review, 49, 1–15.",
-  "Wolpe, J. (1958). Psychotherapy by Reciprocal Inhibition. Stanford University Press.",
-  "Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T. & Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. Behaviour Research and Therapy, 58, 10–23.",
-  "Rupp, C., Doebler, P., Ehring, T. & Vossbeck-Elsebusch, A. N. (2017). Emotional processing theory put to test: A meta-analysis on the association between process and outcome measures in exposure therapy. Clinical Psychology & Psychotherapy, 24(3), 697–711."
- ],
- "panik": [
-  "Kessler, R. C., Chiu, W. T., Jin, R., Ruscio, A. M., Shear, K. & Walters, E. E. (2006). The epidemiology of panic attacks, panic disorder, and agoraphobia in the National Comorbidity Survey Replication. Archives of General Psychiatry, 63(4), 415–424.",
-  "Bandelow, B. et al. (2021). S3-Leitlinie Behandlung von Angststörungen, Version 2. AWMF-Register-Nr. 051-028.",
-  "Clark, D. M. (1986). A cognitive approach to panic. Behaviour Research and Therapy, 24(4), 461–470.",
-  "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders, 5th ed., Text Revision (DSM-5-TR).",
-  "Pompoli, A., Furukawa, T. A., Efthimiou, O., Imai, H., Tajika, A. & Salanti, G. (2018). Dismantling cognitive-behaviour therapy for panic disorder: A systematic review and component network meta-analysis. Psychological Medicine, 48(12), 1945–1953.",
-  "Tully, P. J., Sardinha, A. & Nardi, A. E. (2017). A new CBT model of panic attack treatment in comorbid heart diseases (PATCHD): How to calm an anxious heart and mind. Cognitive and Behavioral Practice, 24(3), 329–341.",
   "Antony, M. M., Ledley, D. R., Liss, A. & Swinson, R. P. (2006). Responses to symptom induction exercises in panic disorder. Behaviour Research and Therapy, 44(1), 85–98.",
+  "Bandelow, B. et al. (2021). S3-Leitlinie Behandlung von Angststörungen, Version 2. AWMF-Register-Nr. 051-028.",
+  "Blakey, S. M. & Abramowitz, J. S. (2016). The effects of safety behaviors during exposure therapy for anxiety: Critical analysis from an inhibitory learning perspective. Clinical Psychology Review, 49, 1–15.",
+  "Cannon, W. B. (1915). Bodily Changes in Pain, Hunger, Fear and Rage. Appleton.",
+  "Clark, D. M. (1986). A cognitive approach to panic. Behaviour Research and Therapy, 24(4), 461–470.",
   "Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T. & Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. Behaviour Research and Therapy, 58, 10–23.",
-  "Deutsche Herzstiftung: Patienteninformation zum Herzinfarkt-Notfall (Notruf 112 bei Brustschmerz über 5 Minuten), herzstiftung.de."
+  "Deutsche Herzstiftung: Patienteninformation zum Herzinfarkt-Notfall (Notruf 112 bei Brustschmerz über 5 Minuten), herzstiftung.de.",
+  "Kessler, R. C., Chiu, W. T., Jin, R., Ruscio, A. M., Shear, K. & Walters, E. E. (2006). The epidemiology of panic attacks, panic disorder, and agoraphobia in the National Comorbidity Survey Replication. Archives of General Psychiatry, 63(4), 415–424.",
+  "Lang, P. J. (1968). Fear reduction and fear behavior: Problems in treating a construct. In J. M. Shlien (Ed.), Research in Psychotherapy (Vol. 3, pp. 90–102). American Psychological Association.",
+  "Margraf, J. & Schneider, S. (1990). Panik: Angstanfälle und ihre Behandlung (2nd ed.). Springer.",
+  "Nesse, R. M. (2005). Natural selection and the regulation of defenses: A signal detection analysis of the smoke detector principle. Evolution and Human Behavior, 26(1), 88–105.",
+  "Pompoli, A., Furukawa, T. A., Efthimiou, O., Imai, H., Tajika, A. & Salanti, G. (2018). Dismantling cognitive-behaviour therapy for panic disorder: A systematic review and component network meta-analysis. Psychological Medicine, 48(12), 1945–1953.",
+  "Rupp, C., Doebler, P., Ehring, T. & Vossbeck-Elsebusch, A. N. (2017). Emotional processing theory put to test: A meta-analysis on the association between process and outcome measures in exposure therapy. Clinical Psychology & Psychotherapy, 24(3), 697–711.",
+  "Salkovskis, P. M. (1991). The importance of behaviour in the maintenance of anxiety and panic: A cognitive account. Behavioural Psychotherapy, 19(1), 6–19.",
+  "Tully, P. J., Sardinha, A. & Nardi, A. E. (2017). A new CBT model of panic attack treatment in comorbid heart diseases (PATCHD): How to calm an anxious heart and mind. Cognitive and Behavioral Practice, 24(3), 329–341.",
+  "Wolpe, J. (1958). Psychotherapy by Reciprocal Inhibition. Stanford University Press."
  ],
  "achtsamkeit": [
   "Killingsworth, M. A. & Gilbert, D. T. (2010). A wandering mind is an unhappy mind. Science, 330(6006), 932.",

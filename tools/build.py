@@ -171,6 +171,35 @@ def build_sheet(s, lang):
     write(f"{lang}/{slug}/index.html", page(lang, f'{title} – {D["brand"]}', body, 2, s["desc"][lang]))
 
 
+# Frühere Zettel, die in einem anderen aufgegangen sind. Nie löschen: gedruckte QR-Codes zeigen noch auf den alten Slug.
+WEITERLEITUNG = {"panik": "angst"}
+
+
+def build_redirects():
+    for alt, neu in WEITERLEITUNG.items():
+        s = next(x for x in SHEETS if x["slug"] == neu)
+        for l in LANGS:
+            c = l["code"]; ziel = f"../{neu}/"
+            write(f"{c}/{alt}/index.html", f"""<!doctype html>
+<html lang="{c}" dir="{l['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(s['title'][c])} – {e(D['brand'])}</title>
+<meta http-equiv="refresh" content="0; url={ziel}">
+<link rel="canonical" href="{BASE}/{c}/{neu}/">
+<meta name="robots" content="noindex">
+</head>
+<body><p><a href="{ziel}">{e(s['title'][c])} – {e(D['brand'])}</a></p></body>
+</html>
+""")
+        # alte Direktlinks auf das PDF: Kopie des neuen Zettels
+        for l in LANGS:
+            q, z = ROOT / "pdf" / neu / f"{l['code']}.pdf", ROOT / "pdf" / alt / f"{l['code']}.pdf"
+            if q.exists() and (not z.exists() or z.read_bytes() != q.read_bytes()):
+                shutil.copyfile(q, z)
+
+
 def thumbnails():
     if not shutil.which("pdftoppm"):
         print("! pdftoppm fehlt – Vorschaubilder übersprungen")
@@ -295,6 +324,7 @@ def main():
     type3_bereinigen()
     thumbnails()
     build_root()
+    build_redirects()
     for l in LANGS:
         build_lang(l["code"])
         for s in SHEETS:

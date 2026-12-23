@@ -369,43 +369,15 @@
     "uk": "Тривога"
    },
    "desc": {
-    "de": "Angst verstehen und Schritt für Schritt begegnen",
-    "en": "Understand anxiety and face it step by step",
-    "pl": "Zrozumieć lęk i krok po kroku stawić mu czoła",
-    "es": "Entender la ansiedad y afrontarla paso a paso",
-    "tr": "Kaygıyı anlamak ve adım adım yüzleşmek",
-    "ar": "فهم القلق ومواجهته خطوة بخطوة",
-    "ro": "Înțelegerea anxietății și confruntarea ei pas cu pas",
-    "ru": "Понять тревогу и шаг за шагом справляться с ней",
-    "uk": "Зрозуміти тривогу й крок за кроком долати її"
-   }
-  },
-  {
-   "slug": "panik",
-   "file": "Panik",
-   "color": "#BE3A72",
-   "icon": "pulse",
-   "title": {
-    "de": "Panik",
-    "en": "Panic",
-    "pl": "Panika",
-    "es": "Pánico",
-    "tr": "Panik",
-    "ar": "الهلع",
-    "ro": "Panică",
-    "ru": "Паника",
-    "uk": "Паніка"
-   },
-   "desc": {
-    "de": "Was bei einer Panikattacke passiert und was hilft",
-    "en": "What happens in a panic attack and what helps",
-    "pl": "Co dzieje się podczas ataku paniki i co pomaga",
-    "es": "Qué pasa en un ataque de pánico y qué ayuda",
-    "tr": "Panik atakta ne olur ve ne yardımcı olur",
-    "ar": "ماذا يحدث في نوبة الهلع وما الذي يساعد",
-    "ro": "Ce se întâmplă într-un atac de panică și ce ajută",
-    "ru": "Что происходит при панической атаке и что помогает",
-    "uk": "Що відбувається під час панічної атаки і що допомагає"
+    "de": "Angst und Panikattacken verstehen und Schritt für Schritt begegnen",
+    "en": "Understand anxiety and panic attacks and face them step by step",
+    "pl": "Zrozumieć lęk i ataki paniki i krok po kroku stawić im czoła",
+    "es": "Entender la ansiedad y los ataques de pánico y afrontarlos paso a paso",
+    "tr": "Kaygıyı ve panik atakları anlamak ve adım adım yüzleşmek",
+    "ar": "فهم القلق ونوبات الهلع ومواجهتها خطوة بخطوة",
+    "ro": "Înțelegerea anxietății și a atacurilor de panică și confruntarea lor pas cu pas",
+    "ru": "Понять тревогу и панические атаки и шаг за шагом справляться с ними",
+    "uk": "Зрозуміти тривогу й панічні атаки та крок за кроком долати їх"
    }
   },
   {
