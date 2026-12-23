@@ -76,7 +76,22 @@
    "imprint": "Impressum",
    "privacy": "Datenschutz",
    "pro": "Für Behandelnde",
-   "sources": "Wissenschaftliche Quellen"
+   "sources": "Wissenschaftliche Quellen",
+   "lead": "Zum Lesen, Ausdrucken und Teilen. Kostenlos, ohne Anmeldung.",
+   "read": "Lesen",
+   "tap": "Antippen und lesen",
+   "pinch": "Mit zwei Fingern größer ziehen",
+   "print": "Drucken",
+   "save": "Als PDF speichern",
+   "close": "Schließen",
+   "page": "Seite {n} von {m}",
+   "prev": "Vorige Seite",
+   "next": "Nächste Seite",
+   "bigger": "Größer",
+   "smaller": "Kleiner",
+   "read_in": "Auf Deutsch lesen",
+   "pro_sub": "Alle Blätter auf einmal herunterladen",
+   "copied_short": "Kopiert"
   },
   "en": {
    "choose": "Choose your language",
@@ -96,7 +111,22 @@
    "imprint": "Legal notice",
    "privacy": "Privacy",
    "pro": "For professionals",
-   "sources": "Scientific sources"
+   "sources": "Scientific sources",
+   "lead": "To read, print and share. Free, no sign-up.",
+   "read": "Read",
+   "tap": "Tap to read",
+   "pinch": "Spread two fingers to zoom in",
+   "print": "Print",
+   "save": "Save as PDF",
+   "close": "Close",
+   "page": "Page {n} of {m}",
+   "prev": "Previous page",
+   "next": "Next page",
+   "bigger": "Larger",
+   "smaller": "Smaller",
+   "read_in": "Read in English",
+   "pro_sub": "Download all sheets at once",
+   "copied_short": "Copied"
   },
   "pl": {
    "choose": "Wybierz język",
@@ -116,7 +146,22 @@
    "imprint": "Nota prawna",
    "privacy": "Prywatność",
    "pro": "Dla specjalistów",
-   "sources": "Źródła naukowe"
+   "sources": "Źródła naukowe",
+   "lead": "Do czytania, drukowania i udostępniania. Bezpłatnie, bez rejestracji.",
+   "read": "Czytaj",
+   "tap": "Dotknij i czytaj",
+   "pinch": "Rozsuń dwa palce, aby powiększyć",
+   "print": "Drukuj",
+   "save": "Zapisz jako PDF",
+   "close": "Zamknij",
+   "page": "Strona {n} z {m}",
+   "prev": "Poprzednia strona",
+   "next": "Następna strona",
+   "bigger": "Większe",
+   "smaller": "Mniejsze",
+   "read_in": "Czytaj po polsku",
+   "pro_sub": "Pobierz wszystkie karty naraz",
+   "copied_short": "Skopiowano"
   },
   "es": {
    "choose": "Elige tu idioma",
@@ -136,7 +181,22 @@
    "imprint": "Aviso legal",
    "privacy": "Privacidad",
    "pro": "Para profesionales",
-   "sources": "Fuentes científicas"
+   "sources": "Fuentes científicas",
+   "lead": "Para leer, imprimir y compartir. Gratis y sin registro.",
+   "read": "Leer",
+   "tap": "Tocar para leer",
+   "pinch": "Separe dos dedos para ampliar",
+   "print": "Imprimir",
+   "save": "Guardar como PDF",
+   "close": "Cerrar",
+   "page": "Página {n} de {m}",
+   "prev": "Página anterior",
+   "next": "Página siguiente",
+   "bigger": "Más grande",
+   "smaller": "Más pequeño",
+   "read_in": "Leer en español",
+   "pro_sub": "Descargar todas las hojas a la vez",
+   "copied_short": "Copiado"
   },
   "tr": {
    "choose": "Dilinizi seçin",
@@ -156,7 +216,22 @@
    "imprint": "Künye",
    "privacy": "Gizlilik",
    "pro": "Uzmanlar için",
-   "sources": "Bilimsel kaynaklar"
+   "sources": "Bilimsel kaynaklar",
+   "lead": "Okumak, yazdırmak ve paylaşmak için. Ücretsiz, kayıt gerekmez.",
+   "read": "Oku",
+   "tap": "Dokunun ve okuyun",
+   "pinch": "Büyütmek için iki parmağınızı açın",
+   "print": "Yazdır",
+   "save": "PDF olarak kaydet",
+   "close": "Kapat",
+   "page": "Sayfa {n} / {m}",
+   "prev": "Önceki sayfa",
+   "next": "Sonraki sayfa",
+   "bigger": "Büyüt",
+   "smaller": "Küçült",
+   "read_in": "Türkçe okuyun",
+   "pro_sub": "Tüm broşürleri tek seferde indirin",
+   "copied_short": "Kopyalandı"
   },
   "ar": {
    "choose": "اختر لغتك",
@@ -176,7 +251,22 @@
    "imprint": "بيانات الناشر",
    "privacy": "الخصوصية",
    "pro": "للمختصين",
-   "sources": "المصادر العلمية"
+   "sources": "المصادر العلمية",
+   "lead": "للقراءة والطباعة والمشاركة. مجانًا وبدون تسجيل.",
+   "read": "قراءة",
+   "tap": "اضغط للقراءة",
+   "pinch": "باعد بين إصبعين للتكبير",
+   "print": "طباعة",
+   "save": "حفظ كملف PDF",
+   "close": "إغلاق",
+   "page": "صفحة {n} من {m}",
+   "prev": "الصفحة السابقة",
+   "next": "الصفحة التالية",
+   "bigger": "تكبير",
+   "smaller": "تصغير",
+   "read_in": "اقرأ بالعربية",
+   "pro_sub": "تنزيل جميع الأوراق دفعة واحدة",
+   "copied_short": "تم النسخ"
   },
   "ro": {
    "choose": "Alegeți limba",
@@ -196,7 +286,22 @@
    "imprint": "Mențiuni legale",
    "privacy": "Confidențialitate",
    "pro": "Pentru specialiști",
-   "sources": "Surse științifice"
+   "sources": "Surse științifice",
+   "lead": "De citit, tipărit și distribuit. Gratuit, fără înregistrare.",
+   "read": "Citește",
+   "tap": "Atingeți pentru a citi",
+   "pinch": "Depărtați două degete pentru a mări",
+   "print": "Tipărește",
+   "save": "Salvează ca PDF",
+   "close": "Închide",
+   "page": "Pagina {n} din {m}",
+   "prev": "Pagina anterioară",
+   "next": "Pagina următoare",
+   "bigger": "Mai mare",
+   "smaller": "Mai mic",
+   "read_in": "Citiți în română",
+   "pro_sub": "Descărcați toate fișele odată",
+   "copied_short": "Copiat"
   },
   "ru": {
    "choose": "Выберите язык",
@@ -216,7 +321,22 @@
    "imprint": "Выходные данные",
    "privacy": "Конфиденциальность",
    "pro": "Для специалистов",
-   "sources": "Научные источники"
+   "sources": "Научные источники",
+   "lead": "Читать, распечатать, поделиться. Бесплатно и без регистрации.",
+   "read": "Читать",
+   "tap": "Нажмите, чтобы читать",
+   "pinch": "Разведите два пальца, чтобы увеличить",
+   "print": "Печать",
+   "save": "Сохранить PDF",
+   "close": "Закрыть",
+   "page": "Страница {n} из {m}",
+   "prev": "Предыдущая страница",
+   "next": "Следующая страница",
+   "bigger": "Крупнее",
+   "smaller": "Мельче",
+   "read_in": "Читать на русском",
+   "pro_sub": "Скачать все листки сразу",
+   "copied_short": "Скопировано"
   },
   "uk": {
    "choose": "Оберіть мову",
@@ -236,7 +356,22 @@
    "imprint": "Вихідні дані",
    "privacy": "Конфіденційність",
    "pro": "Для фахівців",
-   "sources": "Наукові джерела"
+   "sources": "Наукові джерела",
+   "lead": "Читати, друкувати, ділитися. Безкоштовно й без реєстрації.",
+   "read": "Читати",
+   "tap": "Натисніть, щоб читати",
+   "pinch": "Розведіть два пальці, щоб збільшити",
+   "print": "Друк",
+   "save": "Зберегти PDF",
+   "close": "Закрити",
+   "page": "Сторінка {n} з {m}",
+   "prev": "Попередня сторінка",
+   "next": "Наступна сторінка",
+   "bigger": "Більше",
+   "smaller": "Менше",
+   "read_in": "Читати українською",
+   "pro_sub": "Завантажити всі листки одразу",
+   "copied_short": "Скопійовано"
   }
  },
  "sheets": [
@@ -266,7 +401,8 @@
     "ro": "Somn mai bun: pași mici care ajută",
     "ru": "Лучше спать: маленькие шаги, которые помогают",
     "uk": "Краще спати: маленькі кроки, що допомагають"
-   }
+   },
+   "band": "#262F6E"
   },
   {
    "slug": "lebenslinie",
@@ -294,7 +430,8 @@
     "ro": "Notați evenimentele importante din viața dvs.",
     "ru": "Запишите важные события своей жизни",
     "uk": "Запишіть важливі події свого життя"
-   }
+   },
+   "band": "#24566B"
   },
   {
    "slug": "gruebeln",
@@ -322,7 +459,8 @@
     "ro": "Când gândurile se învârt în cerc",
     "ru": "Когда мысли ходят по кругу",
     "uk": "Коли думки ходять по колу"
-   }
+   },
+   "band": "#8A3A22"
   },
   {
    "slug": "skills",
@@ -350,7 +488,8 @@
     "ro": "Ajutor la emoții puternice, tensiune și durere",
     "ru": "Помощь при сильных чувствах, напряжении и боли",
     "uk": "Допомога при сильних почуттях, напрузі та болю"
-   }
+   },
+   "band": "#175C76"
   },
   {
    "slug": "angst",
@@ -378,7 +517,8 @@
     "ro": "Înțelegerea anxietății și a atacurilor de panică și confruntarea lor pas cu pas",
     "ru": "Понять тревогу и панические атаки и шаг за шагом справляться с ними",
     "uk": "Зрозуміти тривогу й панічні атаки та крок за кроком долати їх"
-   }
+   },
+   "band": "#B23E24"
   },
   {
    "slug": "achtsamkeit",
@@ -406,7 +546,8 @@
     "ro": "Antrenați-vă atenția, clipă de clipă",
     "ru": "Тренируйте внимание, момент за моментом",
     "uk": "Тренуйте увагу, мить за миттю"
-   }
+   },
+   "band": "#74552F"
   },
   {
    "slug": "gefuehle",
@@ -434,7 +575,8 @@
     "ro": "Recunoașteți, numiți și acceptați emoțiile",
     "ru": "Распознавать, называть и принимать чувства",
     "uk": "Розпізнавати, називати й приймати почуття"
-   }
+   },
+   "band": "#8E3A78"
   },
   {
    "slug": "stress",
@@ -462,7 +604,8 @@
     "ro": "Înțelegeți stresul și apăsați frâna",
     "ru": "Понять стресс и нажать на тормоз",
     "uk": "Зрозуміти стрес і натиснути на гальмо"
-   }
+   },
+   "band": "#2F6440"
   },
   {
    "slug": "werte",
@@ -490,7 +633,8 @@
     "ro": "Să aflu ce este important pentru mine și să planific un pas mic",
     "ru": "Понять, что для меня важно, и наметить маленький шаг",
     "uk": "Зрозуміти, що для мене важливо, і запланувати маленький крок"
-   }
+   },
+   "band": "#7C4A12"
   }
  ]
 }

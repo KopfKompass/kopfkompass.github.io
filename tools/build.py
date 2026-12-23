@@ -4,9 +4,9 @@
 PDFs liegen unter  pdf/<slug>/<sprache>.pdf   (z. B. pdf/schlaf/de.pdf)
 Aufruf:            python3 tools/build.py
 Erzeugt:           index.html, <sprache>/index.html, <sprache>/<slug>/index.html,
-                   Vorschaubilder pdf/<slug>/<sprache>.jpg und QR-Codes qr/<sprache>/<slug>.svg/.png
+                   Seitenbilder seiten/<slug>/<sprache>-<n>.webp und QR-Codes qr/<sprache>/<slug>.svg/.png
 """
-import html, json, os, shutil, subprocess, sys
+import hashlib, html, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +37,8 @@ UI_ICONS = {
     "share": '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     "arrow": '<path d="M9 5l7 7-7 7"/>',
+    "lupe": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/>',
+    "zu": '<path d="M6 6l12 12M18 6L6 18"/>', "minus": '<path d="M5 12h14"/>', "plus": '<path d="M5 12h14M12 5v14"/>',
     "back": '<path d="M15 5l-7 7 7 7"/>',
 }
 
@@ -55,36 +57,45 @@ def has_pdf(slug, lang):
     return (ROOT / "pdf" / slug / f"{lang}.pdf").exists()
 
 
-def page(lang, title, body, depth, desc="", extra=""):
-    """depth = Anzahl Ordnerebenen unter der Wurzel (für relative Pfade)."""
+# Kurzer Stempel, damit Handys nach einem Update nicht altes Aussehen zeigen
+VERSION = hashlib.sha1((ROOT / 'assets/style.css').read_bytes() + (ROOT / 'assets/app.js').read_bytes()).hexdigest()[:8]
+
+
+def page(lang, title, body, depth, desc="", extra="", bild="kompass", pfad="", kopf="", fuss=""):
+    """depth = Anzahl Ordnerebenen unter der Wurzel (für relative Pfade). kopf = Vollbreite über dem Inhalt, fuss = Leiste ganz unten."""
     up = "../" * depth
     l = L.get(lang, L["de"])
     ui = UI.get(lang, UI["de"])
     bar = "".join(f'<i style="background:{c}"></i>' for c in PALETTE)
-    lang_link = (f'<a class="pill" href="{up}">{svg(UI_ICONS["globe"])}{e(l["name"])}</a>'
-                 if depth else "")
+    lang_link = (f'<a class="pill" href="{up}">{svg(UI_ICONS["globe"])}{e(l["name"])}</a>' if depth else "")
+    d = e(desc or ui["intro"])
     return f"""<!doctype html>
 <html lang="{lang}" dir="{l['dir']}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
-<meta name="description" content="{e(desc or ui['intro'])}">
-<meta name="theme-color" content="#FBF8F3">
+<meta name="description" content="{d}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{d}"><meta property="og:type" content="website">
+<meta property="og:url" content="{BASE}/{pfad}"><meta property="og:image" content="{BASE}/assets/bilder/{bild}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2B200">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={VERSION}">
 </head>
 <body>
 <div class="bar">{bar}</div>
-<div class="wrap">
-<header class="top"><a class="brand" href="{up}{lang + '/' if depth else ''}">{COMPASS}{e(D['brand'])}</a>{lang_link}</header>
+<header class="top wrap"><a class="brand" href="{up}{lang + '/' if depth else ''}">{COMPASS}{e(D['brand'])}</a>{lang_link}</header>
 <main>
+{kopf}
+<div class="wrap">
 {body}
-</main>
-<footer><span>{e(ui['free'])}</span><nav><a href="{up}fachleute/"><b>{e(ui['pro'])}</b></a><a href="{up}impressum/">{e(ui['imprint'])}</a><a href="{up}datenschutz/">{e(ui['privacy'])}</a></nav></footer>
 </div>
+</main>
+<footer class="wrap"><div>{e(ui['free'])}</div><nav><a href="{up}fachleute/"><b>{e(ui['pro'])}</b></a><a href="{up}impressum/">{e(ui['imprint'])}</a><a href="{up}datenschutz/">{e(ui['privacy'])}</a></nav></footer>
+{fuss}
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="{up}assets/app.js" defer></script>{extra}
+<script src="{up}assets/app.js?v={VERSION}" defer></script>{extra}
 </body>
 </html>
 """
@@ -96,43 +107,55 @@ def write(rel, content):
     p.write_text(content, encoding="utf-8")
 
 
-def tile(s, lang, href, ui):
+def tile(s, lang, href, ui, up, faul=True):
     soon = not has_pdf(s["slug"], lang)
     badge = f'<em class="badge">{e(ui["soon"])}</em>' if soon else ""
-    return (f'<a class="tile{" soon" if soon else ""}" href="{href}" style="--c:{s["color"]}">'
-            f'<span class="ico">{svg(ICONS[s["icon"]])}</span>'
-            f'<span class="txt"><b>{e(s["title"][lang])}</b><small>{e(s["desc"][lang])}</small>{badge}</span>'
-            f'<span class="go">{svg(UI_ICONS["arrow"], 2.2)}</span></a>')
+    return (f'<a class="t{" soon" if soon else ""}" href="{href}"><span><img src="{up}assets/bilder/{s["slug"]}-k.webp" alt="" width="960" height="672"{" loading=lazy" if faul else ""}></span>'
+            f'<h3>{e(s["title"][lang])}</h3><p>{e(s["desc"][lang])}</p>{badge}</a>')
+
+
+def anders(lang, ziel):
+    """Leiste „Auf … lesen“: app.js zeigt sie nur, wenn das Gerät eine andere Sprache hat als die Seite."""
+    links = "".join(f'<a lang="{l["code"]}" dir="{l["dir"]}" href="{ziel(l["code"])}" hidden>{e(UI[l["code"]]["read_in"])}<span class="pf">{svg(UI_ICONS["arrow"], 2.4)}</span></a>'
+                    for l in LANGS if l["code"] != lang)
+    return f'<div class="anders" hidden><div class="wrap">{links}</div></div>'
 
 
 def build_root():
-    langs = "".join(f'<a class="lang" data-code="{l["code"]}" href="{l["code"]}/" lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</a>'
+    langs = "".join(f'<a class="lang" data-code="{l["code"]}" href="{l["code"]}/" lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}<small>{e(UI[l["code"]]["title"])}</small></a>'
                     for l in LANGS)
-    heads = " · ".join(UI[c]["choose"] for c in ("de", "en"))
-    body = (f'<h1>{e(heads)}</h1><p class="lead">{e(UI["de"]["intro"])}<br>{e(UI["en"]["intro"])}</p>'
+    kopf = '<img class="karte" src="assets/bilder/kompass-w.webp" alt="" width="1920" height="896">'
+    body = (f'<h1 style="margin:22px 0 4px">{e(UI["de"]["choose"])}</h1><p class="lead" lang="en" style="margin:0 0 18px">{e(UI["en"]["choose"])}</p>'
             f'<div class="langs">{langs}</div>'
-            f'<a class="prolink" href="fachleute/">{svg(UI_ICONS["download"])}<span><b>Für Behandelnde</b>'
-            f'<small>Alle Blätter gebündelt als ZIP herunterladen</small></span></a>')
-    write("index.html", page("de", f'{D["brand"]} – Infoblätter · Information sheets', body, 0))
+            f'<a class="prolink" href="fachleute/">{svg(UI_ICONS["download"], 2)}<span><b>Für Behandelnde</b>{e(UI["de"]["pro_sub"])}</span></a>')
+    write("index.html", page("de", f'{D["brand"]} – Infoblätter · Information sheets', body, 0, kopf=kopf))
 
 
 def build_lang(lang):
     ui = UI[lang]
     # verfügbare zuerst
     order = sorted(SHEETS, key=lambda s: not has_pdf(s["slug"], lang))
-    tiles = "".join(tile(s, lang, f'{s["slug"]}/', ui) for s in order)
+    tiles = "".join(tile(s, lang, f'{s["slug"]}/', ui, "../", i > 3) for i, s in enumerate(order))
     url = f"{BASE}/{lang}/"
-    body = (f'<h1>{e(ui["title"])}</h1><p class="lead">{e(ui["intro"])}</p>'
-            f'<div class="grid two">{tiles}</div>'
-            f'<div class="actions" style="margin-top:22px"><button class="btn" type="button" data-share="{url}" '
-            f'data-title="{e(D["brand"])} – {e(ui["title"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"])}{e(ui["share_all"])}</button></div>'
-            f'<a class="prolink" href="../fachleute/">{svg(UI_ICONS["download"])}<span><b>{e(ui["pro"])}</b>'
-            f'<small>PDF · ZIP</small></span></a>'
+    kopf = (anders(lang, lambda c: f"../{c}/") + f'<div class="kopf"><div class="wrap"><img src="../assets/bilder/kompass-frei.webp" alt="" width="640" height="640"><h1>{e(ui["title"])}</h1><p>{e(ui["lead"])}</p></div></div>')
+    body = (f'<div class="g">{tiles}</div>'
+            f'<a class="prolink" href="../fachleute/">{svg(UI_ICONS["download"], 2)}<span><b>{e(ui["pro"])}</b>{e(ui["pro_sub"])}</span></a>'
+            f'<button class="pill sv" type="button" data-share="{url}" data-title="{e(D["brand"])} – {e(ui["title"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"], 2)}{e(ui["share_all"])}</button>'
             f'<p class="note">{e(ui["note"])}</p>')
-    write(f"{lang}/index.html", page(lang, f'{D["brand"]} – {ui["title"]}', body, 1))
+    write(f"{lang}/index.html", page(lang, f'{D["brand"]} – {ui["title"]}', body, 1, pfad=f"{lang}/", kopf=kopf))
 
 
 QUELLEN = json.loads((ROOT / 'data' / 'quellen.json').read_text(encoding='utf-8')) if (ROOT / 'data' / 'quellen.json').exists() else {}
+
+
+KANTE = '<svg class="kante" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25V13C38 4 70 3 112 9c46 7 78 11 124 5 44-6 70-13 104-10 26 2 42 7 60 11v10z"/></svg>'
+ZIEHEN = ('<svg viewBox="0 0 48 48" stroke-width="2.6" aria-hidden="true"><g class="l"><circle cx="17" cy="31" r="5"/><path d="M11 37l-5 5M6 36v6h6"/></g>'
+          '<g class="r"><circle cx="31" cy="17" r="5"/><path d="M37 11l5-5M36 6h6v6"/></g></svg>')
+
+
+def seiten(slug, lang):
+    """[(n, breite, höhe)] der vorhandenen Seitenbilder"""
+    return SEITEN.get(slug, {}).get(lang, {}).get("s", [])
 
 
 def build_sheet(s, lang):
@@ -143,32 +166,39 @@ def build_sheet(s, lang):
     pdf = f"../../pdf/{slug}/{lang}.pdf"
     fname = f'{D["brand"]}_{s["file"]}_{L[lang]["file"]}.pdf'
     url = f"{BASE}/{lang}/{slug}/"
+    S = seiten(slug, lang)
+    nr = lambda n: ui["page"].format(n=n, m=len(S))
+    kopf = (anders(lang, lambda c: f"../../{c}/{slug}/") + f'<div class="ban"><img src="../../assets/bilder/{slug}-w.webp" alt="" width="1600" height="660">'
+            f'<a class="zur" href="../"><span class="pf" style="display:flex">{svg(UI_ICONS["back"], 2.4)}</span>{e(ui["back"])}</a>{KANTE}'
+            f'<div class="wrap"><h1>{e(title)}</h1><p>{e(s["desc"][lang])}</p></div></div>')
     if ok:
-        preview = (f'<a class="preview" href="{pdf}" target="_blank" rel="noopener">'
-                   f'<img src="../../pdf/{slug}/{lang}.jpg" alt="{e(title)}" width="600" height="849" loading="eager"></a>')
-        dis = ""
+        lu = f'<span class="lu">{svg(UI_ICONS["lupe"], 2.2)}<b>{e(ui["tap"])}</b></span>'
+        kopf += '<div class="car">' + "".join(
+            f'<a class="s{" q" if b > h else ""}" href="{pdf}" aria-label="{e(nr(n))}"><img src="../../seiten/{slug}/{lang}-{n}.webp?v={v}" alt="{e(nr(n))}" width="{b}" height="{h}" draggable="false"{" loading=lazy" if n > 2 else ""}>{lu}</a>'
+            for n, b, h, v in S) + '</div><div class="pkt">' + ("".join(f'<i{" class=on" if n == 1 else ""}></i>' for n, *_ in S) if len(S) > 1 else "") + "</div>"
+        fuss = (f'<div class="act"><div class="wrap"><button class="b p lesen" type="button">{svg(UI_ICONS["lupe"], 2.2)}{e(ui["read"])}</button>'
+                f'<a class="b" href="{pdf}" target="_blank" rel="noopener">{svg(UI_ICONS["view"], 2)}{e(ui["print"])}</a>'
+                f'<button class="b" type="button" data-share="{url}" data-title="{e(title)} – {e(D["brand"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"], 2)}{e(ui["share"])}</button></div></div>'
+                f'<div class="v" tabindex="-1" role="dialog" aria-modal="true" aria-label="{e(title)}" hidden><img alt="" draggable="false">'
+                f'<div class="vo"><button class="vx" type="button" dir="auto">{svg(UI_ICONS["zu"], 2.2)}{e(ui["close"])}</button><span class="vz" dir="auto"></span></div>'
+                f'<div class="vu"><span>' + (f'<button class="vl" type="button" aria-label="{e(ui["next" if L[lang]["dir"] == "rtl" else "prev"])}">{svg(UI_ICONS["back"], 2.4)}</button><button class="vr" type="button" aria-label="{e(ui["prev" if L[lang]["dir"] == "rtl" else "next"])}">{svg(UI_ICONS["arrow"], 2.4)}</button>') +
+                f'</span><span><button class="vm" type="button" aria-label="{e(ui["smaller"])}">{svg(UI_ICONS["minus"], 2.4)}</button><button class="vp" type="button" aria-label="{e(ui["bigger"])}">{svg(UI_ICONS["plus"], 2.4)}</button></span></div>'
+                f'<div class="hi" dir="auto">{ZIEHEN}{e(ui["pinch"])}</div></div>')
+        speichern = f'<a class="pill sv" href="{pdf}" download="{e(fname)}">{svg(UI_ICONS["download"], 2)}{e(ui["save"])}</a>'
     else:
-        preview = f'<div class="empty">{e(ui["soon"])}</div>'
-        dis = ' aria-disabled="true" tabindex="-1"'
-    actions = (f'<div class="actions">'
-               f'<a class="btn primary" href="{pdf}" target="_blank" rel="noopener"{dis}>{svg(UI_ICONS["view"])}{e(ui["open"])}</a>'
-               f'<a class="btn" href="{pdf}" download="{e(fname)}"{dis}>{svg(UI_ICONS["download"])}{e(ui["download"])}</a>'
-               f'<button class="btn" type="button" data-share="{url}" data-title="{e(title)} – {e(D["brand"])}" '
-               f'data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"])}{e(ui["share"])}</button></div>')
+        kopf += f'<div class="empty">{e(ui["soon"])}</div>'
+        fuss = speichern = ""
     chips = "".join(
         f'<a class="chip{" on" if l["code"] == lang else ""}{"" if has_pdf(slug, l["code"]) else " off"}" '
         f'href="../../{l["code"]}/{slug}/" lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</a>'
-        for l in LANGS)
-    others = "".join(tile(o, lang, f'../{o["slug"]}/', ui) for o in SHEETS if o is not s)
-    body = (f'<section class="hero" style="--c:{s["color"]}"><span class="ico">{svg(ICONS[s["icon"]])}</span>'
-            f'<h1>{e(title)}</h1><p>{e(s["desc"][lang])}</p></section>'
-            f'<div style="--c:{s["color"]}">{preview}{actions}</div>'
-            f'<h2>{e(ui["other_lang"])}</h2><div class="chips">{chips}</div>'
-            f'<h2>{e(ui["more"])}</h2><div class="grid">{others}</div>'
+        for l in sorted(LANGS, key=lambda l: l["code"] != lang))
+    others = "".join(tile(o, lang, f'../{o["slug"]}/', ui, "../../") for o in SHEETS if o is not s)
+    body = (f'{speichern}<h2>{e(ui["other_lang"])}</h2><div class="quer">{chips}</div>'
+            f'<h2>{e(ui["more"])}</h2><div class="quer mehr">{others}</div>'
             + (f'<details class="sources"><summary>{e(ui["sources"])}</summary><ol dir="ltr">'
                + "".join(f'<li>{e(r)}</li>' for r in QUELLEN.get(slug, [])) + '</ol></details>' if QUELLEN.get(slug) else '')
             + f'<p class="note">{e(ui["note"])}</p>')
-    write(f"{lang}/{slug}/index.html", page(lang, f'{title} – {D["brand"]}', body, 2, s["desc"][lang]))
+    write(f"{lang}/{slug}/index.html", page(lang, f'{title} – {D["brand"]}', body, 2, s["desc"][lang], bild=slug, pfad=f"{lang}/{slug}/", kopf=kopf, fuss=fuss).replace("<body>", f'<body style="--c:{s["band"]}">'))
 
 
 # Frühere Zettel, die in einem anderen aufgegangen sind. Nie löschen: gedruckte QR-Codes zeigen noch auf den alten Slug.
@@ -200,18 +230,32 @@ def build_redirects():
                 shutil.copyfile(q, z)
 
 
-def thumbnails():
-    if not shutil.which("pdftoppm"):
-        print("! pdftoppm fehlt – Vorschaubilder übersprungen")
-        return
-    for pdf in (ROOT / "pdf").glob("*/*.pdf"):
-        jpg = pdf.with_suffix(".jpg")
-        if jpg.exists() and jpg.stat().st_mtime >= pdf.stat().st_mtime:
-            continue
-        stem = str(pdf.with_suffix(""))
-        subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-jpeg", "-jpegopt", "quality=82",
-                        "-scale-to-x", "600", "-scale-to-y", "-1", str(pdf), stem], check=True)
-        print("  Vorschau:", jpg.relative_to(ROOT))
+SEITEN = {}
+
+
+def seitenbilder():
+    """Jede PDF-Seite als scharfes Bild (zum Wischen und Zoomen). Nur geänderte PDFs werden neu gerechnet (seiten/stand.json)."""
+    import cv2, numpy as np, pymupdf
+    ziel = ROOT / "seiten"; ziel.mkdir(exist_ok=True); st = ziel / "stand.json"
+    alt = json.loads(st.read_text()) if st.exists() else {}
+    for s in SHEETS:
+        for l in LANGS:
+            slug, c = s["slug"], l["code"]; pdf = ROOT / "pdf" / slug / f"{c}.pdf"
+            if not pdf.exists():
+                continue
+            h = hashlib.sha1(pdf.read_bytes()).hexdigest()[:10]; a = alt.get(slug, {}).get(c)
+            if not a or a["h"] != h or not all((ziel / slug / f"{c}-{n}.webp").exists() for n, *_ in a["s"]):
+                (ziel / slug).mkdir(exist_ok=True); a = {"h": h, "s": []}
+                for f in (ziel / slug).glob(f"{c}-*.webp"):
+                    f.unlink()
+                with tempfile.TemporaryDirectory() as td:   # poppler, zeigt Verläufe wie im Druck
+                    quer = pymupdf.open(str(pdf))[0].rect; b = 2000 if quer.width > quer.height else 1440
+                    subprocess.run(["pdftoppm", "-png", "-scale-to-x", str(b), "-scale-to-y", "-1", str(pdf), f"{td}/s"], check=True)
+                    for n, f in enumerate(sorted(Path(td).glob("s*.png")), 1):
+                        im = cv2.imread(str(f)); cv2.imwrite(str(ziel / slug / f"{c}-{n}.webp"), im, [cv2.IMWRITE_WEBP_QUALITY, 76]); a["s"].append([n, im.shape[1], im.shape[0], h[:6]])
+                print("  Seitenbilder:", slug, c, len(a["s"]))
+            SEITEN.setdefault(slug, {})[c] = a
+    st.write_text(json.dumps(SEITEN, indent=0), encoding="utf-8")
 
 
 def qrcodes():
@@ -236,6 +280,9 @@ def qrcodes():
 QR_ICON = '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>'
 
 
+QR_BILD = svg(QR_ICON).replace('<svg ', '<svg width="32" height="32" ')
+
+
 def build_pro():
     files = []
     for s in SHEETS:
@@ -254,10 +301,10 @@ def build_pro():
     have_s = {f["s"] for f in files}; have_l = {f["l"] for f in files}
     sheets = "".join(
         f'<label class="opt" style="--c:{s["color"]}"><input type="checkbox" name="s" value="{s["slug"]}" checked>'
-        f'<span class="ico">{svg(ICONS[s["icon"]])}</span><span>{e(s["title"]["de"])}</span></label>'
+        f'<img src="../assets/bilder/{s["slug"]}-k.webp" alt="" width="960" height="672"><span>{e(s["title"]["de"])}</span></label>'
         for s in SHEETS if s["slug"] in have_s) + (
-        '<label class="opt" style="--c:#1D1B2F"><input type="checkbox" name="s" value="qr-uebersicht" checked>'
-        f'<span class="ico">{svg(QR_ICON)}</span><span>QR-Übersicht (A4)</span></label>' if "qr-uebersicht" in have_s else "")
+        '<label class="opt"><input type="checkbox" name="s" value="qr-uebersicht" checked>'
+        f'{QR_BILD}<span>QR-Übersicht (A4)</span></label>' if "qr-uebersicht" in have_s else "")
     langs = "".join(
         f'<label class="opt"><input type="checkbox" name="l" value="{l["code"]}" checked>'
         f'<span lang="{l["code"]}" dir="{l["dir"]}">{e(l["name"])}</span></label>'
@@ -288,12 +335,12 @@ def build_pro():
     extra = f"""<script src="../assets/fflate.min.js"></script>
 <script>window.KK_FILES={data};window.KK_LANGFILE={json.dumps({l["code"]: l["file"] for l in LANGS})};</script>
 <script src="../assets/bundle.js" defer></script>"""
-    write("fachleute/index.html", page("de", f'Für Behandelnde – {D["brand"]}', body, 1,
+    write("fachleute/index.html", page("de", f'Für Behandelnde – {D["brand"]}', f'<div class="text">{body}</div>', 1,
           "Alle Infoblätter von KopfKompass gebündelt als ZIP herunterladen.", extra))
 
 
 def legal_page(slug, title, inner):
-    body = f'<div class="legal"><h1>{e(title)}</h1>{inner}</div>'
+    body = f'<div class="text legal"><h1>{e(title)}</h1>{inner}</div>'
     write(f"{slug}/index.html", page("de", f'{title} – {D["brand"]}', body, 1))
 
 
@@ -322,7 +369,7 @@ def type3_bereinigen():
 def main():
     sys.path.insert(0, str(ROOT / "tools"))
     type3_bereinigen()
-    thumbnails()
+    seitenbilder()
     build_root()
     build_redirects()
     for l in LANGS:
