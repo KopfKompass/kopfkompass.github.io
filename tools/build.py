@@ -37,6 +37,7 @@ UI_ICONS = {
     "share": '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     "arrow": '<path d="M9 5l7 7-7 7"/>',
+    "off": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 6.5v7M9 11l3 3 3-3M10.5 18.5h3"/>', "ok": '<path d="M4.5 12.5l5 5L20 7"/>',
     "lupe": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/>',
     "zu": '<path d="M6 6l12 12M18 6L6 18"/>', "minus": '<path d="M5 12h14"/>', "plus": '<path d="M5 12h14M12 5v14"/>',
     "back": '<path d="M15 5l-7 7 7 7"/>',
@@ -184,7 +185,8 @@ def build_sheet(s, lang):
                 f'<div class="vu"><span>' + (f'<button class="vl" type="button" aria-label="{e(ui["next" if L[lang]["dir"] == "rtl" else "prev"])}">{svg(UI_ICONS["back"], 2.4)}</button><button class="vr" type="button" aria-label="{e(ui["prev" if L[lang]["dir"] == "rtl" else "next"])}">{svg(UI_ICONS["arrow"], 2.4)}</button>') +
                 f'</span><span><button class="vm" type="button" aria-label="{e(ui["smaller"])}">{svg(UI_ICONS["minus"], 2.4)}</button><button class="vp" type="button" aria-label="{e(ui["bigger"])}">{svg(UI_ICONS["plus"], 2.4)}</button></span></div>'
                 f'<div class="hi" dir="auto">{ZIEHEN}{e(ui["pinch"])}</div></div>')
-        speichern = f'<a class="pill sv" href="{pdf}" download="{e(fname)}">{svg(UI_ICONS["download"], 2)}{e(ui["save"])}</a>'
+        d = " ".join(f'data-{k}="{e(ui["off_" + k])}"' for k in ("save", "busy", "done", "ok", "removed", "fail"))
+        speichern = f'<div class="reihe"><a class="pill sv" href="{pdf}" download="{e(fname)}">{svg(UI_ICONS["download"], 2)}{e(ui["save"])}</a><div class="off" data-slug="{slug}" {d} hidden><button class="pill offs" type="button">{svg(UI_ICONS["off"], 2)}{svg(UI_ICONS["ok"], 2.6)}<span></span></button><button class="offw" type="button" hidden>{e(ui["off_remove"])}</button></div></div>'
     else:
         kopf += f'<div class="empty">{e(ui["soon"])}</div>'
         fuss = speichern = ""
@@ -339,6 +341,21 @@ def build_pro():
           "Alle Infoblätter von KopfKompass gebündelt als ZIP herunterladen.", extra))
 
 
+def build_offline():
+    """Zeigt sw.js, wenn ohne Internet eine nicht gespeicherte Seite geöffnet wird. Listet, was gespeichert ist."""
+    T = {l["code"]: {"dir": l["dir"], "t": UI[l["code"]]["off_title"], "l": UI[l["code"]]["off_list"], "n": UI[l["code"]]["off_none"],
+                     "s": {s["slug"]: s["title"][l["code"]] for s in SHEETS}} for l in LANGS}
+    body = '<div class="text"><h1 id="ot">Keine Internetverbindung</h1><p class="lead" id="ol"></p><div class="langs" id="ob"></div></div>'
+    extra = """<script>(async function(){var T=%s,p=(location.pathname.match(/\\/(..)\\//)||[])[1],R=new URL('../',document.querySelector('script[src*="app.js"]').src).href,B=[];
+if('caches' in window)(await caches.keys()).forEach(function(k){var m=k.match(/^kk-blatt-(..)-(.+)$/);if(m&&T[m[1]]&&T[m[1]].s[m[2]])B.push(m)});
+var n=(navigator.language||'').slice(0,2),l=T[p]?p:B[0]?B[0][1]:T[n]?n:'de';document.documentElement.lang=l;document.documentElement.dir=T[l].dir;document.title=T[l].t;
+document.getElementById('ot').textContent=T[l].t;document.getElementById('ol').textContent=B.length?T[l].l:T[l].n;
+B.forEach(function(m){var a=document.createElement('a');a.className='lang';a.lang=m[1];a.dir=T[m[1]].dir;a.href=R+m[1]+'/'+m[2]+'/';a.textContent=T[m[1]].s[m[2]];document.getElementById('ob').append(a)})})()</script>""" % json.dumps(T, ensure_ascii=False)
+    s = page("de", f'Offline – {D["brand"]}', body, 1, extra=extra)
+    # Die Seite erscheint unter beliebigen Adressen, deshalb feste Pfade
+    write("offline/index.html", s.replace('="../', '="/').replace("<title>", '<meta name="robots" content="noindex"><title>', 1))
+
+
 def legal_page(slug, title, inner):
     body = f'<div class="text legal"><h1>{e(title)}</h1>{inner}</div>'
     write(f"{slug}/index.html", page("de", f'{title} – {D["brand"]}', body, 1))
@@ -377,6 +394,7 @@ def main():
         for s in SHEETS:
             build_sheet(s, l["code"])
     build_pro()
+    build_offline()
     for slug in ("impressum", "datenschutz"):
         src = ROOT / "data" / f"{slug}.html"
         if src.exists():

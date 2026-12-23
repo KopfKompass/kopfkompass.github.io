@@ -1,7 +1,8 @@
-// KopfKompass: Teilen, Sprache des Geräts anbieten, Seiten wischen, große Ansicht mit Zoom. Speichert nichts auf dem Gerät.
+// KopfKompass: Teilen, Sprache des Geräts anbieten, Seiten wischen, große Ansicht mit Zoom, offline speichern.
+// Auf dem Gerät gespeichert wird nur, wenn jemand auf „Offline speichern“ tippt.
 window.KK = (function () {
   var q = function (s, r) { return (r || document).querySelector(s); }, qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function toast(msg) { var t = q('.toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function toast(msg, ms) { var t = q('.toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, ms || 2200); }
 
   // ---- Teilen: Menü des Handys, sonst Link kopieren
   document.addEventListener('click', function (e) {
@@ -67,6 +68,43 @@ window.KK = (function () {
   window.addEventListener('resize', function () { if (offen()) { s = 1; mass(); grenze(); setz(); } });
   window.addEventListener('hashchange', function () { if (!v) return; if (location.hash === '#lesen') { if (v.hidden) auf(n); } else if (offen()) zu(); });
 
+  // ---- Offline speichern (je Blatt, freiwillig)
+  var ROOT = new URL('../', document.currentScript.src).href;
+  var abs = function (u) { return new URL(u, location.href).href.split('#')[0]; };
+  function fuelle(c, urls, frisch) {   // fehlende Dateien holen; frisch = in jedem Fall neu
+    return Promise.all(urls.map(function (u) { return (frisch ? Promise.resolve() : c.match(u)).then(function (da) { if (da) return; return fetch(u, { cache: frisch ? 'reload' : 'default' }).then(function (r) { if (!r.ok) throw new Error(u); return c.put(u, r); }); }); }));
+  }
+  function ablegen(name) {
+    var lang = document.documentElement.lang, blatt = qa('.car img').map(function (i) { return abs(i.getAttribute('src')); }).concat([abs(q('.ban>img').getAttribute('src')), abs(q('.car a').getAttribute('href'))]);
+    var huelle = [q('link[rel=stylesheet]').href, q('link[rel=icon]').href, ROOT + 'assets/bilder/kompass-frei.webp', ROOT + 'assets/bilder/linien.svg']
+      .concat(qa('script[src]').map(function (x) { return x.src; }), qa('.mehr img').map(function (i) { return abs(i.getAttribute('src')); }), [ROOT + 'assets/bilder/' + q('.off').getAttribute('data-slug') + '-k.webp'],
+        performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return /\/fonts\/[^/]+\.woff2$/.test(u); }));
+    huelle = huelle.filter(function (u, i) { return u.indexOf(location.origin) === 0 && huelle.indexOf(u) === i; });
+    return Promise.all([caches.open(name), caches.open('kk-huelle')]).then(function (C) {
+      return Promise.all([fuelle(C[0], blatt), fuelle(C[1], huelle), fuelle(C[1], [ROOT + lang + '/', ROOT + 'offline/'], true)])
+        .then(function () { return fuelle(C[0], [abs('./')], true); })   // die Seite selbst zuletzt: sie gilt als Zeichen „vollständig“
+        .then(function () { return C[0].keys(); }).then(function (K) { return Promise.all(K.map(function (k) { if (blatt.indexOf(k.url) < 0 && k.url !== abs('./')) return C[0].delete(k); })); });
+    });
+  }
+  function offline() {
+    var o = q('.off'); if (!o || !('serviceWorker' in navigator) || !('caches' in window) || !window.isSecureContext) return;
+    var b = q('.offs', o), t = q('span', b), w = q('.offw', o), name = 'kk-blatt-' + document.documentElement.lang + '-' + o.getAttribute('data-slug'), D = function (k) { return o.getAttribute('data-' + k); };
+    function zeige(z) { o.setAttribute('data-z', z); t.textContent = D(z); b.disabled = z !== 'save'; w.hidden = z !== 'done'; }
+    caches.has(name).then(function (da) { return da && caches.open(name).then(function (c) { return c.match(abs('./')); }); }).then(function (da) { zeige(da ? 'done' : 'save'); o.hidden = false; if (da && navigator.onLine) ablegen(name).catch(function () {}); }, function () {});
+    b.onclick = function () {
+      zeige('busy');
+      navigator.serviceWorker.register(ROOT + 'sw.js').then(function () { return ablegen(name); }).then(function () {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+        zeige('done'); toast(D('ok'), 4500);
+      }).catch(function () { caches.delete(name).then(aufraeumen); zeige('save'); toast(D('fail'), 4500); });
+    };
+    w.onclick = function () { caches.delete(name).then(aufraeumen).then(function () { zeige('save'); b.focus(); toast(D('removed')); }); };
+  }
+  function aufraeumen() {   // kein Blatt mehr gespeichert: alles vom Gerät nehmen
+    return caches.keys().then(function (K) { if (K.some(function (k) { return k.indexOf('kk-blatt-') === 0; })) return;
+      return caches.delete('kk-huelle').then(function () { return navigator.serviceWorker.getRegistration(ROOT); }).then(function (r) { return r && r.unregister(); }); });
+  }
+
   function start() {
     var pref = (navigator.languages || [navigator.language || '']).map(function (l) { return (l || '').slice(0, 2).toLowerCase(); });
     rtl = document.documentElement.dir === 'rtl';
@@ -75,6 +113,7 @@ window.KK = (function () {
     // Unterseiten: Fassung in der Sprache des Geräts anbieten (nur, wenn die Seite eine andere Sprache hat)
     var a = q('.anders');
     if (a) for (var j = 0; j < pref.length; j++) { if (pref[j] === document.documentElement.lang) break; var l = q('a[lang="' + pref[j] + '"]', a); if (l) { l.hidden = false; a.hidden = false; break; } }
+    offline();
     // Blattseite
     car = q('.car'); v = q('.v'); if (!car || !v) { v = null; return; }
     im = q('img', v); m = car.children.length; n = 0; var P = qa('.pkt i');

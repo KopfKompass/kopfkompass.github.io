@@ -91,7 +91,17 @@
    "smaller": "Kleiner",
    "read_in": "Auf Deutsch lesen",
    "pro_sub": "Alle Blätter auf einmal herunterladen",
-   "copied_short": "Kopiert"
+   "copied_short": "Kopiert",
+   "off_save": "Offline speichern",
+   "off_busy": "Wird gespeichert …",
+   "off_done": "Offline gespeichert",
+   "off_remove": "Entfernen",
+   "off_ok": "Gespeichert. Diese Seite öffnet sich jetzt auch ohne Internet.",
+   "off_removed": "Vom Gerät entfernt",
+   "off_fail": "Das hat nicht geklappt. Bitte mit Internet noch einmal versuchen.",
+   "off_title": "Keine Internetverbindung",
+   "off_list": "Diese Blätter sind auf dem Gerät gespeichert:",
+   "off_none": "Auf diesem Gerät ist noch kein Blatt gespeichert."
   },
   "en": {
    "choose": "Choose your language",
@@ -126,7 +136,17 @@
    "smaller": "Smaller",
    "read_in": "Read in English",
    "pro_sub": "Download all sheets at once",
-   "copied_short": "Copied"
+   "copied_short": "Copied",
+   "off_save": "Save offline",
+   "off_busy": "Saving …",
+   "off_done": "Saved offline",
+   "off_remove": "Remove",
+   "off_ok": "Saved. This page now opens without internet too.",
+   "off_removed": "Removed from this device",
+   "off_fail": "That did not work. Please try again with internet.",
+   "off_title": "No internet connection",
+   "off_list": "These sheets are saved on this device:",
+   "off_none": "No sheet is saved on this device yet."
   },
   "pl": {
    "choose": "Wybierz język",
@@ -161,7 +181,17 @@
    "smaller": "Mniejsze",
    "read_in": "Czytaj po polsku",
    "pro_sub": "Pobierz wszystkie karty naraz",
-   "copied_short": "Skopiowano"
+   "copied_short": "Skopiowano",
+   "off_save": "Zapisz offline",
+   "off_busy": "Zapisywanie …",
+   "off_done": "Zapisano offline",
+   "off_remove": "Usuń",
+   "off_ok": "Zapisano. Ta strona otworzy się teraz także bez internetu.",
+   "off_removed": "Usunięto z urządzenia",
+   "off_fail": "Nie udało się. Proszę spróbować ponownie z internetem.",
+   "off_title": "Brak połączenia z internetem",
+   "off_list": "Te karty są zapisane na urządzeniu:",
+   "off_none": "Na tym urządzeniu nie zapisano jeszcze żadnej karty."
   },
   "es": {
    "choose": "Elige tu idioma",
@@ -196,7 +226,17 @@
    "smaller": "Más pequeño",
    "read_in": "Leer en español",
    "pro_sub": "Descargar todas las hojas a la vez",
-   "copied_short": "Copiado"
+   "copied_short": "Copiado",
+   "off_save": "Guardar sin conexión",
+   "off_busy": "Guardando …",
+   "off_done": "Guardado sin conexión",
+   "off_remove": "Quitar",
+   "off_ok": "Guardado. Esta página se abre ahora también sin internet.",
+   "off_removed": "Eliminado del dispositivo",
+   "off_fail": "No ha funcionado. Inténtelo de nuevo con internet.",
+   "off_title": "Sin conexión a internet",
+   "off_list": "Estas hojas están guardadas en el dispositivo:",
+   "off_none": "Todavía no hay ninguna hoja guardada en este dispositivo."
   },
   "tr": {
    "choose": "Dilinizi seçin",
@@ -231,7 +271,17 @@
    "smaller": "Küçült",
    "read_in": "Türkçe okuyun",
    "pro_sub": "Tüm broşürleri tek seferde indirin",
-   "copied_short": "Kopyalandı"
+   "copied_short": "Kopyalandı",
+   "off_save": "Çevrimdışı kaydet",
+   "off_busy": "Kaydediliyor …",
+   "off_done": "Çevrimdışı kaydedildi",
+   "off_remove": "Kaldır",
+   "off_ok": "Kaydedildi. Bu sayfa artık internet olmadan da açılır.",
+   "off_removed": "Cihazdan kaldırıldı",
+   "off_fail": "Olmadı. Lütfen internet varken tekrar deneyin.",
+   "off_title": "İnternet bağlantısı yok",
+   "off_list": "Bu broşürler cihazda kayıtlı:",
+   "off_none": "Bu cihazda henüz kayıtlı broşür yok."
   },
   "ar": {
    "choose": "اختر لغتك",
@@ -266,7 +316,17 @@
    "smaller": "تصغير",
    "read_in": "اقرأ بالعربية",
    "pro_sub": "تنزيل جميع الأوراق دفعة واحدة",
-   "copied_short": "تم النسخ"
+   "copied_short": "تم النسخ",
+   "off_save": "حفظ للقراءة بدون إنترنت",
+   "off_busy": "جارٍ الحفظ …",
+   "off_done": "محفوظ بدون إنترنت",
+   "off_remove": "إزالة",
+   "off_ok": "تم الحفظ. تفتح هذه الصفحة الآن بدون إنترنت أيضًا.",
+   "off_removed": "تمت الإزالة من الجهاز",
+   "off_fail": "لم ينجح ذلك. يُرجى المحاولة مجددًا مع اتصال بالإنترنت.",
+   "off_title": "لا يوجد اتصال بالإنترنت",
+   "off_list": "هذه الأوراق محفوظة على الجهاز:",
+   "off_none": "لا توجد أوراق محفوظة على هذا الجهاز بعد."
   },
   "ro": {
    "choose": "Alegeți limba",
@@ -301,7 +361,17 @@
    "smaller": "Mai mic",
    "read_in": "Citiți în română",
    "pro_sub": "Descărcați toate fișele odată",
-   "copied_short": "Copiat"
+   "copied_short": "Copiat",
+   "off_save": "Salvează offline",
+   "off_busy": "Se salvează …",
+   "off_done": "Salvat offline",
+   "off_remove": "Elimină",
+   "off_ok": "Salvat. Această pagină se deschide acum și fără internet.",
+   "off_removed": "Eliminat de pe dispozitiv",
+   "off_fail": "Nu a funcționat. Încercați din nou cu internet.",
+   "off_title": "Fără conexiune la internet",
+   "off_list": "Aceste fișe sunt salvate pe dispozitiv:",
+   "off_none": "Pe acest dispozitiv nu este salvată încă nicio fișă."
   },
   "ru": {
    "choose": "Выберите язык",
@@ -336,7 +406,17 @@
    "smaller": "Мельче",
    "read_in": "Читать на русском",
    "pro_sub": "Скачать все листки сразу",
-   "copied_short": "Скопировано"
+   "copied_short": "Скопировано",
+   "off_save": "Сохранить офлайн",
+   "off_busy": "Сохраняется …",
+   "off_done": "Сохранено офлайн",
+   "off_remove": "Удалить",
+   "off_ok": "Сохранено. Теперь эта страница открывается и без интернета.",
+   "off_removed": "Удалено с устройства",
+   "off_fail": "Не получилось. Попробуйте ещё раз с интернетом.",
+   "off_title": "Нет подключения к интернету",
+   "off_list": "Эти листки сохранены на устройстве:",
+   "off_none": "На этом устройстве пока нет сохранённых листков."
   },
   "uk": {
    "choose": "Оберіть мову",
@@ -371,7 +451,17 @@
    "smaller": "Менше",
    "read_in": "Читати українською",
    "pro_sub": "Завантажити всі листки одразу",
-   "copied_short": "Скопійовано"
+   "copied_short": "Скопійовано",
+   "off_save": "Зберегти офлайн",
+   "off_busy": "Зберігається …",
+   "off_done": "Збережено офлайн",
+   "off_remove": "Видалити",
+   "off_ok": "Збережено. Тепер ця сторінка відкривається і без інтернету.",
+   "off_removed": "Видалено з пристрою",
+   "off_fail": "Не вдалося. Спробуйте ще раз з інтернетом.",
+   "off_title": "Немає підключення до інтернету",
+   "off_list": "Ці листки збережено на пристрої:",
+   "off_none": "На цьому пристрої ще немає збережених листків."
   }
  },
  "sheets": [
