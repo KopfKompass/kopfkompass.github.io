@@ -152,6 +152,7 @@ QUELLEN = json.loads((ROOT / 'data' / 'quellen.json').read_text(encoding='utf-8'
 KANTE = '<svg class="kante" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25V13C38 4 70 3 112 9c46 7 78 11 124 5 44-6 70-13 104-10 26 2 42 7 60 11v10z"/></svg>'
 ZIEHEN = ('<svg viewBox="0 0 48 48" stroke-width="2.6" aria-hidden="true"><g class="l"><circle cx="17" cy="31" r="5"/><path d="M11 37l-5 5M6 36v6h6"/></g>'
           '<g class="r"><circle cx="31" cy="17" r="5"/><path d="M37 11l5-5M36 6h6v6"/></g></svg>')
+MAUS = '<svg viewBox="0 0 48 48" stroke-width="2.6" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="11"/><path class="rad" d="M24 12v7"/></svg>'
 
 
 def seiten(slug, lang):
@@ -171,20 +172,22 @@ def build_sheet(s, lang):
     nr = lambda n: ui["page"].format(n=n, m=len(S))
     kopf = (anders(lang, lambda c: f"../../{c}/{slug}/") + f'<div class="ban"><img src="../../assets/bilder/{slug}-w.webp" alt="" width="1600" height="660">'
             f'<a class="zur" href="../"><span class="pf" style="display:flex">{svg(UI_ICONS["back"], 2.4)}</span>{e(ui["back"])}</a>{KANTE}'
-            f'<div class="wrap"><h1>{e(title)}</h1><p>{e(s["desc"][lang])}</p></div></div>')
+            f'<div class="wrap"><div><h1>{e(title)}</h1><p>{e(s["desc"][lang])}</p></div>@@</div></div>')
+    knoepfe = (f'<button class="b p lesen" type="button">{svg(UI_ICONS["lupe"], 2.2)}{e(ui["read"])}</button>'
+               f'<a class="b" href="{pdf}" target="_blank" rel="noopener">{svg(UI_ICONS["view"], 2)}{e(ui["print"])}</a>'
+               f'<button class="b" type="button" data-share="{url}" data-title="{e(title)} – {e(D["brand"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"], 2)}{e(ui["share"])}</button>')
+    kopf = kopf.replace("@@", f'<div class="akt">{knoepfe}</div>' if ok else "")   # breite Bildschirme: Knöpfe oben statt Leiste unten
     if ok:
-        lu = f'<span class="lu">{svg(UI_ICONS["lupe"], 2.2)}<b>{e(ui["tap"])}</b></span>'
-        kopf += '<div class="car">' + "".join(
+        lu = f'<span class="lu">{svg(UI_ICONS["lupe"], 2.2)}<b class="fi">{e(ui["tap"])}</b><b class="ma">{e(ui["click"])}</b></span>'
+        kopf += f'<div class="car n{len(S)}">' + "".join(
             f'<a class="s{" q" if b > h else ""}" href="{pdf}" aria-label="{e(nr(n))}"><img src="../../seiten/{slug}/{lang}-{n}.webp?v={v}" alt="{e(nr(n))}" width="{b}" height="{h}" draggable="false"{" loading=lazy" if n > 2 else ""}>{lu}</a>'
             for n, b, h, v in S) + '</div><div class="pkt">' + ("".join(f'<i{" class=on" if n == 1 else ""}></i>' for n, *_ in S) if len(S) > 1 else "") + "</div>"
-        fuss = (f'<div class="act"><div class="wrap"><button class="b p lesen" type="button">{svg(UI_ICONS["lupe"], 2.2)}{e(ui["read"])}</button>'
-                f'<a class="b" href="{pdf}" target="_blank" rel="noopener">{svg(UI_ICONS["view"], 2)}{e(ui["print"])}</a>'
-                f'<button class="b" type="button" data-share="{url}" data-title="{e(title)} – {e(D["brand"])}" data-copied="{e(ui["copied"])}">{svg(UI_ICONS["share"], 2)}{e(ui["share"])}</button></div></div>'
+        fuss = (f'<div class="act"><div class="wrap">{knoepfe}</div></div>'
                 f'<div class="v" tabindex="-1" role="dialog" aria-modal="true" aria-label="{e(title)}" hidden><img alt="" draggable="false">'
                 f'<div class="vo"><button class="vx" type="button" dir="auto">{svg(UI_ICONS["zu"], 2.2)}{e(ui["close"])}</button><span class="vz" dir="auto"></span></div>'
                 f'<div class="vu"><span>' + (f'<button class="vl" type="button" aria-label="{e(ui["next" if L[lang]["dir"] == "rtl" else "prev"])}">{svg(UI_ICONS["back"], 2.4)}</button><button class="vr" type="button" aria-label="{e(ui["prev" if L[lang]["dir"] == "rtl" else "next"])}">{svg(UI_ICONS["arrow"], 2.4)}</button>') +
                 f'</span><span><button class="vm" type="button" aria-label="{e(ui["smaller"])}">{svg(UI_ICONS["minus"], 2.4)}</button><button class="vp" type="button" aria-label="{e(ui["bigger"])}">{svg(UI_ICONS["plus"], 2.4)}</button></span></div>'
-                f'<div class="hi" dir="auto">{ZIEHEN}{e(ui["pinch"])}</div></div>')
+                f'<div class="hi" dir="auto"><div class="fi">{ZIEHEN}{e(ui["pinch"])}</div><div class="ma">{MAUS}{e(ui["wheel"])}</div></div></div>')
         d = " ".join(f'data-{k}="{e(ui["off_" + k])}"' for k in ("save", "busy", "done", "ok", "removed", "fail"))
         speichern = f'<div class="reihe"><a class="pill sv" href="{pdf}" download="{e(fname)}">{svg(UI_ICONS["download"], 2)}{e(ui["save"])}</a><div class="off" data-slug="{slug}" {d} hidden><button class="pill offs" type="button">{svg(UI_ICONS["off"], 2)}{svg(UI_ICONS["ok"], 2.6)}<span></span></button><button class="offw" type="button" hidden>{e(ui["off_remove"])}</button></div></div>'
     else:

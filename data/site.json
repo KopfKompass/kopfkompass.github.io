@@ -101,7 +101,9 @@
    "off_fail": "Das hat nicht geklappt. Bitte mit Internet noch einmal versuchen.",
    "off_title": "Keine Internetverbindung",
    "off_list": "Diese Blätter sind auf dem Gerät gespeichert:",
-   "off_none": "Auf diesem Gerät ist noch kein Blatt gespeichert."
+   "off_none": "Auf diesem Gerät ist noch kein Blatt gespeichert.",
+   "click": "Anklicken und lesen",
+   "wheel": "Mit dem Mausrad scrollen, mit + und − größer oder kleiner"
   },
   "en": {
    "choose": "Choose your language",
@@ -146,7 +148,9 @@
    "off_fail": "That did not work. Please try again with internet.",
    "off_title": "No internet connection",
    "off_list": "These sheets are saved on this device:",
-   "off_none": "No sheet is saved on this device yet."
+   "off_none": "No sheet is saved on this device yet.",
+   "click": "Click to read",
+   "wheel": "Scroll with the mouse wheel, zoom with + and −"
   },
   "pl": {
    "choose": "Wybierz język",
@@ -191,7 +195,9 @@
    "off_fail": "Nie udało się. Proszę spróbować ponownie z internetem.",
    "off_title": "Brak połączenia z internetem",
    "off_list": "Te karty są zapisane na urządzeniu:",
-   "off_none": "Na tym urządzeniu nie zapisano jeszcze żadnej karty."
+   "off_none": "Na tym urządzeniu nie zapisano jeszcze żadnej karty.",
+   "click": "Kliknij i czytaj",
+   "wheel": "Przewijaj kółkiem myszy, powiększaj za pomocą + i −"
   },
   "es": {
    "choose": "Elige tu idioma",
@@ -236,7 +242,9 @@
    "off_fail": "No ha funcionado. Inténtelo de nuevo con internet.",
    "off_title": "Sin conexión a internet",
    "off_list": "Estas hojas están guardadas en el dispositivo:",
-   "off_none": "Todavía no hay ninguna hoja guardada en este dispositivo."
+   "off_none": "Todavía no hay ninguna hoja guardada en este dispositivo.",
+   "click": "Haga clic para leer",
+   "wheel": "Desplácese con la rueda del ratón, amplíe con + y −"
   },
   "tr": {
    "choose": "Dilinizi seçin",
@@ -281,7 +289,9 @@
    "off_fail": "Olmadı. Lütfen internet varken tekrar deneyin.",
    "off_title": "İnternet bağlantısı yok",
    "off_list": "Bu broşürler cihazda kayıtlı:",
-   "off_none": "Bu cihazda henüz kayıtlı broşür yok."
+   "off_none": "Bu cihazda henüz kayıtlı broşür yok.",
+   "click": "Tıklayın ve okuyun",
+   "wheel": "Fare tekerleğiyle kaydırın, + ve − ile büyütüp küçültün"
   },
   "ar": {
    "choose": "اختر لغتك",
@@ -326,7 +336,9 @@
    "off_fail": "لم ينجح ذلك. يُرجى المحاولة مجددًا مع اتصال بالإنترنت.",
    "off_title": "لا يوجد اتصال بالإنترنت",
    "off_list": "هذه الأوراق محفوظة على الجهاز:",
-   "off_none": "لا توجد أوراق محفوظة على هذا الجهاز بعد."
+   "off_none": "لا توجد أوراق محفوظة على هذا الجهاز بعد.",
+   "click": "انقر للقراءة",
+   "wheel": "مرّر بعجلة الفأرة، وكبّر أو صغّر بالزرين + و −"
   },
   "ro": {
    "choose": "Alegeți limba",
@@ -371,7 +383,9 @@
    "off_fail": "Nu a funcționat. Încercați din nou cu internet.",
    "off_title": "Fără conexiune la internet",
    "off_list": "Aceste fișe sunt salvate pe dispozitiv:",
-   "off_none": "Pe acest dispozitiv nu este salvată încă nicio fișă."
+   "off_none": "Pe acest dispozitiv nu este salvată încă nicio fișă.",
+   "click": "Faceți clic pentru a citi",
+   "wheel": "Derulați cu rotița mouse-ului, măriți cu + și −"
   },
   "ru": {
    "choose": "Выберите язык",
@@ -416,7 +430,9 @@
    "off_fail": "Не получилось. Попробуйте ещё раз с интернетом.",
    "off_title": "Нет подключения к интернету",
    "off_list": "Эти листки сохранены на устройстве:",
-   "off_none": "На этом устройстве пока нет сохранённых листков."
+   "off_none": "На этом устройстве пока нет сохранённых листков.",
+   "click": "Нажмите, чтобы читать",
+   "wheel": "Прокручивайте колёсиком мыши, масштаб – кнопками + и −"
   },
   "uk": {
    "choose": "Оберіть мову",
@@ -461,7 +477,9 @@
    "off_fail": "Не вдалося. Спробуйте ще раз з інтернетом.",
    "off_title": "Немає підключення до інтернету",
    "off_list": "Ці листки збережено на пристрої:",
-   "off_none": "На цьому пристрої ще немає збережених листків."
+   "off_none": "На цьому пристрої ще немає збережених листків.",
+   "click": "Натисніть, щоб читати",
+   "wheel": "Гортайте коліщатком миші, масштаб – кнопками + і −"
   }
  },
  "sheets": [
